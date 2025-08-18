@@ -1,99 +1,616 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Help Center - Cobem Logistics</title>
+  <title>Help Center - COBEM LOGISTICS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
+    :root {
+      --primary: #1d4ed8;
+      --secondary: #3b82f6;
+      --light: #dbeafe;
+      --dark: #1e3a8a;
+    }
+    
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0c4a6e, #1e40af, #1d4ed8);
+      min-height: 100vh;
+      color: #f8fafc;
     }
-    .white-shadow {
-      box-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+    
+    .help-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
     }
-    .bg-primary {
-      background-color: #1d4ed8;
+    
+    .help-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
     }
-    .text-primary {
-      color: #fff;
+    
+    .help-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
     }
-    .bg-secondary {
-      background-color: #e0f2fe;
+    
+    .help-card summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 1rem 1.5rem;
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+    
+    .help-card summary:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .help-card details[open] summary {
+      background: rgba(255, 255, 255, 0.15);
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+    
+    .help-card details[open] summary {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .help-card .content {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom-left-radius: 0.75rem;
+      border-bottom-right-radius: 0.75rem;
+    }
+    
+    .help-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 1rem;
+      flex-shrink: 0;
+    }
+    
+    .search-container {
+      position: relative;
+      max-width: 600px;
+      margin: 0 auto 3rem;
+    }
+    
+    .search-input {
+      width: 100%;
+      padding: 1rem 1rem 1rem 3.5rem;
+      border-radius: 2rem;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    
+    .search-input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+    }
+    
+    .search-input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+    
+    .search-icon {
+      position: absolute;
+      left: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255, 255, 255, 0.6);
+    }
+    
+    .category-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      margin-right: 0.5rem;
+      margin-bottom: 0.5rem;
+      transition: all 0.2s ease;
+    }
+    
+    .category-badge:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    
+    .contact-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 2rem;
+      text-align: center;
+      max-width: 800px;
+      margin: 3rem auto 0;
+    }
+    
+    .contact-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: white;
+      color: var(--primary);
+      border-radius: 0.5rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      margin: 0.5rem;
+    }
+    
+    .contact-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: white;
+      color: var(--primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 100;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 2rem 0;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.875rem;
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.8s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .no-results {
+      text-align: center;
+      padding: 3rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+    
+    .no-results i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: rgba(255, 255, 255, 0.5);
+    }
+    
+    html[data-theme='light'] body {
+      background: linear-gradient(135deg, #f0f9ff, #dbeafe);
+      color: #1e3a8a;
+    }
+    
+    html[data-theme='light'] .help-card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+    
+    html[data-theme='light'] .help-card summary {
+      color: #1e3a8a;
+    }
+    
+    html[data-theme='light'] .help-card summary:hover {
+      background: #f1f5f9;
+    }
+    
+    html[data-theme='light'] .help-card details[open] summary {
+      background: #f1f5f9;
+    }
+    
+    html[data-theme='light'] .help-icon {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+    
+    html[data-theme='light'] .search-input {
+      background: white;
+      border: 1px solid #e2e8f0;
+      color: #1e3a8a;
+    }
+    
+    html[data-theme='light'] .search-input:focus {
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.3);
+    }
+    
+    html[data-theme='light'] .search-input::placeholder {
+      color: #94a3b8;
+    }
+    
+    html[data-theme='light'] .search-icon {
+      color: #94a3b8;
+    }
+    
+    html[data-theme='light'] .category-badge {
+      background: #dbeafe;
+      color: #1e3a8a;
+    }
+    
+    html[data-theme='light'] .category-badge:hover {
+      background: #bfdbfe;
+    }
+    
+    html[data-theme='light'] .contact-card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      color: #1e3a8a;
+    }
+    
+    html[data-theme='light'] .footer {
+      color: #64748b;
+    }
+    
+    html[data-theme='light'] .no-results {
+      color: #64748b;
+    }
+    
+    html[data-theme='light'] .no-results i {
+      color: #cbd5e1;
     }
   </style>
 </head>
-<body class="bg-primary text-primary">
-  <div class="min-h-screen p-6 sm:p-10 md:p-20">
-   
-    <div class="text-center mb-12">
-      <h1 class="text-4xl md:text-5xl font-bold white-shadow p-4 rounded-xl">Welcome to COBEM LOGISTICS Help Center</h1>
-      <p class="text-gray-200 mt-4 text-lg"> Your Reliable Partner for All Logistics and Transportation Needs!</p>
-    </div>
-
-    
-    <div class="max-w-xl mx-auto mb-12">
-      <input type="text" placeholder="Search help topics..." class="w-full p-3 rounded-xl text-black shadow-inner focus:outline-none focus:ring-2 focus:ring-yellow-400" />
-    </div>
-
-  
-    <div class="space-y-6">
-      <details class="bg-[#2a2b75] white-shadow rounded-xl p-5">
-        <summary class="cursor-pointer text-xl font-semibold text-white">
-  <i class="fas fa-lock mr-2 text-blue-400"></i> Account & Security
-</summary>
-        <p class="text-gray-200 mt-3">Learn how to keep your account secure, reset passwords, and manage two-factor authentication. Always use strong passwords and never share your login details.</p>
-      </details>
-
-      <details class="bg-[#2a2b75] white-shadow rounded-xl p-5">
-       <summary class="cursor-pointer text-xl font-semibold text-white">
-  <i class="fas fa-coins mr-2 text-blue-400"></i> Payment Services
-</summary>
-        <p class="text-gray-200 mt-3">Understand our funding options, withdrawal limits, and processing times. MitheralFX supports bank transfer, crypto, and mobile money.</p>
-      </details>
-
-      <details class="bg-[#2a2b75] white-shadow rounded-xl p-5">
-        <summary class="cursor-pointer text-xl font-semibold text-white">
-  <i class="fas fa-chart-line mr-2 text-blue-400"></i> Bookings
-</summary>
-        <p class="text-gray-200 mt-3">Explore how to place trades, use indicators, and manage your open positions. Our trading tools are designed for both beginners and professionals.</p>
-      </details>
-
-     <details class="bg-[#2a2b75] white-shadow rounded-xl p-5">
-  <summary class="cursor-pointer text-xl font-semibold text-white">
-    <i class="fas fa-receipt mr-2 text-blue-400"></i> Our Services
-  </summary>
-  
-  <p class="text-gray-200 mt-3">Campus Cab Booking</p>
-  <p class="text-gray-200 mt-3">Travel Back Home</p>
-  <p class="text-gray-200 mt-3">Courier Services</p>
-  <p class="text-gray-200 mt-3">Luggage Storage</p>
-  <p class="text-gray-200 mt-3">School Run Subscription</p>
-  <p class="text-gray-200 mt-3">Other Services</p>
-</details>
-    </div>
-
-    
-    <div class="mt-20 text-center">
-      <h2 class="text-3xl font-bold mb-4">Still need help?</h2>
-      <p class="text-gray-200 mb-6">Contact our 24/7 support team for any unresolved questions or technical issues.</p>
-      <a href="mailto:support@ethereal.com" class="inline-block bg-secondary text-black font-semibold px-6 py-3 rounded-xl shadow-white hover:bg-yellow-400 transition">Contact Support</a>
-    </div>
+<body>
+  <!-- Theme Toggle -->
+  <div class="theme-toggle" id="themeToggle">
+    <i class="fas fa-moon"></i>
   </div>
-<script>
-  const searchInput = document.querySelector('input[type="text"]');
-  const helpTopics = document.querySelectorAll('details');
-
-  searchInput.addEventListener('input', function () {
-    const query = this.value.toLowerCase();
-    helpTopics.forEach(topic => {
-      const summaryText = topic.querySelector('summary').textContent.toLowerCase();
-      const contentText = topic.querySelector('p').textContent.toLowerCase();
-      const match = summaryText.includes(query) || contentText.includes(query);
-      topic.style.display = match ? 'block' : 'none';
-    });
-  });
-</script>
-
   
+  <div class="help-container">
+    <!-- Header -->
+    <header class="text-center mb-12 fade-in">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">COBEM LOGISTICS Help Center</h1>
+      <p class="text-xl max-w-2xl mx-auto">Your Reliable Partner for All Logistics and Transportation Needs</p>
+    </header>
+    
+    <!-- Search Bar -->
+    <div class="search-container fade-in" style="animation-delay: 0.2s">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search help topics..." />
+    </div>
+    
+    <!-- Categories -->
+    <div class="flex flex-wrap justify-center mb-8 fade-in" style="animation-delay: 0.3s">
+      <div class="category-badge" data-category="all">All Topics</div>
+      <div class="category-badge" data-category="account">Account</div>
+      <div class="category-badge" data-category="booking">Booking</div>
+      <div class="category-badge" data-category="payment">Payment</div>
+      <div class="category-badge" data-category="services">Services</div>
+      <div class="category-badge" data-category="technical">Technical</div>
+    </div>
+    
+    <!-- Help Topics -->
+    <div class="space-y-6 mb-12" id="helpTopics">
+      <!-- Account & Security -->
+      <details class="help-card fade-in" data-category="account" style="animation-delay: 0.4s">
+        <summary>
+          <div class="help-icon">
+            <i class="fas fa-user-shield"></i>
+          </div>
+          Account & Security
+        </summary>
+        <div class="content">
+          <p class="mb-4">Learn how to keep your account secure, reset passwords, and manage your profile settings.</p>
+          <ul class="space-y-2">
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> How to create a COBEM LOGISTICS account</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Resetting your password</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Updating your profile information</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Two-factor authentication setup</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Keeping your account secure</li>
+          </ul>
+        </div>
+      </details>
+      
+      <!-- Campus Cab Booking -->
+      <details class="help-card fade-in" data-category="booking" style="animation-delay: 0.5s">
+        <summary>
+          <div class="help-icon">
+            <i class="fas fa-taxi"></i>
+          </div>
+          Campus Cab Booking
+        </summary>
+        <div class="content">
+          <p class="mb-4">Everything you need to know about booking campus cabs within Edo State University.</p>
+          <ul class="space-y-2">
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> How to book a campus cab</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Campus cab pricing (₦150 per seat / ₦750 full cab)</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Checking seat availability</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Canceling or modifying your booking</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> What to do if your driver is late</li>
+          </ul>
+        </div>
+      </details>
+      
+      <!-- Travel Home Services -->
+      <details class="help-card fade-in" data-category="services" style="animation-delay: 0.6s">
+        <summary>
+          <div class="help-icon">
+            <i class="fas fa-bus"></i>
+          </div>
+          Travel Home Services
+        </summary>
+        <div class="content">
+          <p class="mb-4">Information about our interstate travel services to various destinations across Nigeria.</p>
+          <ul class="space-y-2">
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Available destinations and pricing</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> How to book an interstate trip</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Luggage allowance and restrictions</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Departure times and pickup points</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Refund and cancellation policies</li>
+          </ul>
+        </div>
+      </details>
+      
+      <!-- Courier Services -->
+      <details class="help-card fade-in" data-category="services" style="animation-delay: 0.7s">
+        <summary>
+          <div class="help-icon">
+            <i class="fas fa-box"></i>
+          </div>
+          Courier Services
+        </summary>
+        <div class="content">
+          <p class="mb-4">Learn about our courier services for sending packages to various locations.</p>
+          <ul class="space-y-2">
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> How to request a courier service</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Pricing and delivery timeframes</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Package size and weight restrictions</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Tracking your shipment</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Prohibited items and restrictions</li>
+          </ul>
+        </div>
+      </details>
+      
+      <!-- Luggage Storage -->
+      <details class="help-card fade-in" data-category="services" style="animation-delay: 0.8s">
+        <summary>
+          <div class="help-icon">
+            <i class="fas fa-suitcase"></i>
+          </div>
+          Luggage Storage
+        </summary>
+        <div class="content">
+          <p class="mb-4">Information about our secure luggage storage services for students during holidays.</p>
+          <ul class="space-y-2">
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> How to book luggage storage</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Storage pricing (₦500 per bag)</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Storage duration limits</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Security measures and insurance</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> How to retrieve your luggage</li>
+          </ul>
+        </div>
+      </details>
+      
+      <!-- School Run Subscription -->
+      <details class="help-card fade-in" data-category="booking" style="animation-delay: 0.9s">
+        <summary>
+          <div class="help-icon">
+            <i class="fas fa-calendar-check"></i>
+          </div>
+          School Run Subscription
+        </summary>
+        <div class="content">
+          <p class="mb-4">Everything about our school run subscription plans for daily transportation.</p>
+          <ul class="space-y-2">
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Weekly (₦700) vs Monthly (₦3,700) per seat</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Full cab options: Weekly (₦3,750) vs Monthly (₦15,000)</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> How to subscribe to a plan</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Managing your subscription</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Pausing or canceling your subscription</li>
+          </ul>
+        </div>
+      </details>
+      
+      <!-- Payment Services -->
+      <details class="help-card fade-in" data-category="payment" style="animation-delay: 1s">
+        <summary>
+          <div class="help-icon">
+            <i class="fas fa-credit-card"></i>
+          </div>
+          Payment Services
+        </summary>
+        <div class="content">
+          <p class="mb-4">Information about payment methods, billing, and transaction issues.</p>
+          <ul class="space-y-2">
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Accepted payment methods</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> How to make a payment</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Payment failed? What to do</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Requesting a refund</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Payment security and fraud prevention</li>
+          </ul>
+        </div>
+      </details>
+      
+      <!-- Technical Issues -->
+      <details class="help-card fade-in" data-category="technical" style="animation-delay: 1.1s">
+        <summary>
+          <div class="help-icon">
+            <i class="fas fa-tools"></i>
+          </div>
+          Technical Issues
+        </summary>
+        <div class="content">
+          <p class="mb-4">Solutions to common technical problems with our website and mobile app.</p>
+          <ul class="space-y-2">
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Trouble logging in to your account</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Website not loading properly</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> App crashing or freezing</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Booking confirmation not received</li>
+            <li><i class="fas fa-check-circle text-green-400 mr-2"></i> Clearing cache and cookies</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    
+    <!-- No Results Message -->
+    <div id="noResults" class="no-results hidden">
+      <i class="fas fa-search"></i>
+      <h3 class="text-xl font-semibold mb-2">No results found</h3>
+      <p>Try different search terms or browse our help categories above.</p>
+    </div>
+    
+    <!-- Contact Support -->
+    <div class="contact-card fade-in" style="animation-delay: 1.2s">
+      <h2 class="text-2xl font-bold mb-2">Still need help?</h2>
+      <p class="mb-6">Contact our 24/7 support team for any unresolved questions or technical issues.</p>
+      
+      <div class="flex flex-wrap justify-center">
+        <a href="tel:08020891799" class="contact-button">
+          <i class="fas fa-phone"></i> Call Us
+        </a>
+        <a href="https://wa.me/08124423758" class="contact-button">
+          <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+        <a href="mailto:Cobemltd@gmail.com" class="contact-button">
+          <i class="fas fa-envelope"></i> Email
+        </a>
+      </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; 2025 COBEM LOGISTICS. All rights reserved.</p>
+      <p>Designed and Developed by <span class="font-semibold">Vend Agency</span></p>
+    </footer>
+  </div>
+
+  <script>
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      
+      // Update icon
+      const icon = themeToggle.querySelector('i');
+      if (newTheme === 'dark') {
+        icon.classList.remove('fa-moon');
+        icon.classList.add('fa-sun');
+      } else {
+        icon.classList.remove('fa-sun');
+        icon.classList.add('fa-moon');
+      }
+    });
+    
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    html.setAttribute('data-theme', savedTheme);
+    
+    // Update theme toggle icon
+    const icon = themeToggle.querySelector('i');
+    if (savedTheme === 'dark') {
+      icon.classList.remove('fa-moon');
+      icon.classList.add('fa-sun');
+    }
+    
+    // Search functionality
+    const searchInput = document.getElementById('searchInput');
+    const helpTopics = document.querySelectorAll('#helpTopics details');
+    const noResults = document.getElementById('noResults');
+    const categoryBadges = document.querySelectorAll('.category-badge');
+    
+    // Function to filter help topics
+    function filterTopics() {
+      const query = searchInput.value.toLowerCase();
+      const activeCategory = document.querySelector('.category-badge.active')?.dataset.category || 'all';
+      
+      let hasResults = false;
+      
+      helpTopics.forEach(topic => {
+        const summaryText = topic.querySelector('summary').textContent.toLowerCase();
+        const contentText = topic.querySelector('.content').textContent.toLowerCase();
+        const category = topic.dataset.category;
+        
+        const matchesSearch = query === '' || summaryText.includes(query) || contentText.includes(query);
+        const matchesCategory = activeCategory === 'all' || category === activeCategory;
+        
+        if (matchesSearch && matchesCategory) {
+          topic.style.display = 'block';
+          hasResults = true;
+        } else {
+          topic.style.display = 'none';
+        }
+      });
+      
+      // Show/hide no results message
+      if (hasResults) {
+        noResults.classList.add('hidden');
+      } else {
+        noResults.classList.remove('hidden');
+      }
+    }
+    
+    // Add event listener for search input
+    searchInput.addEventListener('input', filterTopics);
+    
+    // Add event listeners for category badges
+    categoryBadges.forEach(badge => {
+      badge.addEventListener('click', () => {
+        // Remove active class from all badges
+        categoryBadges.forEach(b => b.classList.remove('active'));
+        
+        // Add active class to clicked badge
+        badge.classList.add('active');
+        
+        // Filter topics
+        filterTopics();
+      });
+    });
+    
+    // Set initial active category
+    document.querySelector('.category-badge[data-category="all"]').classList.add('active');
+    
+    // Add smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
 </body>
 </html>
