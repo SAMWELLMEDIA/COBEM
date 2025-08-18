@@ -7,6 +7,13 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
   <style>
+    :root {
+      --primary: #1d4ed8;
+      --secondary: #3b82f6;
+      --light: #dbeafe;
+      --dark: #1e3a8a;
+    }
+    
     html[data-theme='dark'] body {
       background-color: #1e293b;
       color: #f8fafc;
@@ -14,113 +21,566 @@
     html[data-theme='dark'] .bg-white {
       background-color: #334155;
     }
+    html[data-theme='dark'] .text-blue-900 {
+      color: #e0f2fe;
+    }
+    html[data-theme='dark'] .text-gray-600 {
+      color: #cbd5e1;
+    }
+    html[data-theme='dark'] .border-gray-300 {
+      border-color: #475569;
+    }
+    html[data-theme='dark'] .bg-gray-100 {
+      background-color: #1e293b;
+    }
+    html[data-theme='dark'] .bg-blue-50 {
+      background-color: #1e293b;
+    }
+    
+    .subscription-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .plan-card {
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    
+    .plan-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .plan-card.selected {
+      border-color: var(--primary);
+      background-color: var(--light);
+    }
+    
+    .plan-card.selected .plan-header {
+      background-color: var(--primary);
+      color: white;
+    }
+    
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: white;
+      color: var(--primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 100;
+    }
+    
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 1rem 1.5rem;
+      border-radius: 0.5rem;
+      color: white;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    
+    .toast-success {
+      background-color: #10b981;
+    }
+    
+    .toast-error {
+      background-color: #ef4444;
+    }
+    
+    .info-card {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      border-left: 4px solid var(--primary);
+    }
+    
+    html[data-theme='dark'] .info-card {
+      background: linear-gradient(135deg, #1e293b, #334155);
+    }
+    
+    .benefit-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+    
+    .benefit-item i {
+      color: var(--primary);
+      margin-right: 0.75rem;
+    }
+    
+    .form-input {
+      transition: all 0.3s ease;
+    }
+    
+    .form-input:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(29, 78, 216, 0.2);
+    }
+    
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.3);
+    }
+    
+    .btn-block {
+      width: 100%;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: #6b7280;
+      font-size: 0.875rem;
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.8s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .savings-badge {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background-color: #ef4444;
+      color: white;
+      padding: 0.25rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+    
+    .plan-price {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--primary);
+    }
+    
+    .plan-period {
+      font-size: 0.875rem;
+      color: #6b7280;
+    }
+    
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    
+    .summary-item:last-child {
+      border-bottom: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    
+    .route-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+    
+    .route-item i {
+      color: var(--primary);
+      margin-right: 0.5rem;
+    }
   </style>
 </head>
-<body class="font-sans bg-gray-100 text-blue-900">
-
-  <div class="max-w-2xl mx-auto p-6 mt-8 bg-white rounded shadow">
-    <h1 class="text-2xl font-bold mb-4">📅 School Run Subscription</h1>
-
-    <form id="subscriptionForm" class="space-y-4">
-      <div>
-        <label class="block mb-1 font-semibold">Full Name</label>
-        <input type="text" id="fullName" class="w-full border border-gray-300 p-2 rounded" required>
-      </div>
-
-      <div>
-        <label class="block mb-1 font-semibold">Phone Number</label>
-        <input type="tel" id="phoneNumber" class="w-full border border-gray-300 p-2 rounded" required>
-      </div>
-
-      <div>
-        <label class="block mb-1 font-semibold mt-4">Subscription Per Seat</label>
-        <div class="flex space-x-6">
-          <label class="flex items-center space-x-2">
-            <input type="radio" name="sub_type" value="seat_weekly" checked>
-            <span>Weekly (₦700)</span>
-          </label>
-          <label class="flex items-center space-x-2">
-            <input type="radio" name="sub_type" value="seat_monthly">
-            <span>Monthly (₦3,700)</span>
-          </label>
+<body class="font-sans bg-gray-100 text-blue-900 min-h-screen">
+  <!-- Theme Toggle -->
+  <div class="theme-toggle" id="themeToggle">
+    <i class="fas fa-moon"></i>
+  </div>
+  
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+  
+  <div class="subscription-container p-4 md:p-6">
+    <!-- Header -->
+    <div class="text-center mb-8 fade-in">
+      <h1 class="text-3xl font-bold text-blue-900 mb-2">📅 School Run Subscription</h1>
+      <p class="text-gray-600">Convenient daily transportation from hostel to lecture halls</p>
+    </div>
+    
+    <!-- Form Container -->
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden fade-in" style="animation-delay: 0.2s">
+      <div class="p-6">
+        <h2 class="text-xl font-semibold mb-4">
+          <i class="fas fa-user mr-2 text-blue-700"></i> Personal Information
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block mb-1 font-semibold" for="fullName">Full Name</label>
+            <input type="text" id="fullName" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+          </div>
+          <div>
+            <label class="block mb-1 font-semibold" for="phoneNumber">Phone Number</label>
+            <input type="tel" id="phoneNumber" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+          </div>
+          <div>
+            <label class="block mb-1 font-semibold" for="email">Email Address</label>
+            <input type="email" id="email" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+          </div>
+          <div>
+            <label class="block mb-1 font-semibold" for="studentId">Student ID</label>
+            <input type="text" id="studentId" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g. EDSU/2020/1234">
+          </div>
         </div>
-      </div>
-
-      <div>
-        <label class="block mb-1 font-semibold mt-4">Subscription Full Cab</label>
-        <div class="flex space-x-6">
-          <label class="flex items-center space-x-2">
-            <input type="radio" name="sub_type" value="cab_weekly">
-            <span>Weekly (₦3,750)</span>
-          </label>
-          <label class="flex items-center space-x-2">
-            <input type="radio" name="sub_type" value="cab_monthly">
-            <span>Monthly (₦15,000)</span>
-          </label>
+        
+        <div class="mb-6">
+          <label class="block mb-1 font-semibold" for="hostel">Hostel Location</label>
+          <select id="hostel" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+            <option value="">-- Select Hostel --</option>
+            <option value="Hall 1">Hall 1</option>
+            <option value="Hall 2">Hall 2</option>
+            <option value="Hall 3">Hall 3</option>
+            <option value="Hall 4">Hall 4</option>
+            <option value="Hall 5">Hall 5</option>
+            <option value="Hall 6">Hall 6</option>
+            <option value="Hall 7">Hall 7</option>
+            <option value="Hall 8">Hall 8</option>
+          </select>
         </div>
+        
+        <h2 class="text-xl font-semibold mb-4">
+          <i class="fas fa-route mr-2 text-blue-700"></i> Select Subscription Plan
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <!-- Weekly Per Seat -->
+          <div class="plan-card bg-white border border-gray-200 rounded-lg overflow-hidden" onclick="selectPlan('seat_weekly')">
+            <div class="plan-header bg-gray-100 p-4 text-center">
+              <h3 class="font-bold text-lg">Weekly Per Seat</h3>
+              <div class="plan-price">₦700</div>
+              <div class="plan-period">per week</div>
+            </div>
+            <div class="p-4">
+              <div class="route-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Monday to Friday</span>
+              </div>
+              <div class="route-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Hostel to Campus</span>
+              </div>
+              <div class="route-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Campus to Hostel</span>
+              </div>
+              <div class="route-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Flexible timing</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Monthly Per Seat -->
+          <div class="plan-card bg-white border border-gray-200 rounded-lg overflow-hidden" onclick="selectPlan('seat_monthly')">
+            <div class="plan-header bg-gray-100 p-4 text-center">
+              <h3 class="font-bold text-lg">Monthly Per Seat</h3>
+              <div class="plan-price">₦3,700</div>
+              <div class="plan-period">per month</div>
+              <div class="savings-badge">Save 15%</div>
+            </div>
+            <div class="p-4">
+              <div class="route-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Monday to Friday</span>
+              </div>
+              <div class="route-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Hostel to Campus</span>
+              </div>
+              <div class="route-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Campus to Hostel</span>
+              </div>
+              <div class="route-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Flexible timing</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Weekly Full Cab -->
+          <div class="plan-card bg-white border border-gray-200 rounded-lg overflow-hidden" onclick="selectPlan('cab_weekly')">
+            <div class="plan-header bg-gray-100 p-4 text-center">
+              <h3 class="font-bold text-lg">Weekly Full Cab</h3>
+              <div class="plan-price">₦3,750</div>
+              <div class="plan-period">per week</div>
+            </div>
+            <div class="p-4">
+              <div class="route-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Monday to Friday</span>
+              </div>
+              <div class="route-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Entire cab to yourself</span>
+              </div>
+              <div class="route-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Up to 5 passengers</span>
+              </div>
+              <div class="route-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Custom pickup times</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Monthly Full Cab -->
+          <div class="plan-card bg-white border border-gray-200 rounded-lg overflow-hidden" onclick="selectPlan('cab_monthly')">
+            <div class="plan-header bg-gray-100 p-4 text-center">
+              <h3 class="font-bold text-lg">Monthly Full Cab</h3>
+              <div class="plan-price">₦15,000</div>
+              <div class="plan-period">per month</div>
+              <div class="savings-badge">Save 20%</div>
+            </div>
+            <div class="p-4">
+              <div class="route-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Monday to Friday</span>
+              </div>
+              <div class="route-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Entire cab to yourself</span>
+              </div>
+              <div class="route-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Up to 5 passengers</span>
+              </div>
+              <div class="route-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Custom pickup times</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="info-card p-4 rounded-lg mb-6">
+          <h3 class="font-semibold mb-2">Subscription Benefits</h3>
+          <div class="benefit-item">
+            <i class="fas fa-check-circle"></i>
+            <span>Guaranteed seat every day</span>
+          </div>
+          <div class="benefit-item">
+            <i class="fas fa-check-circle"></i>
+            <span>Professional and reliable drivers</span>
+          </div>
+          <div class="benefit-item">
+            <i class="fas fa-check-circle"></i>
+            <span>Air-conditioned vehicles</span>
+          </div>
+          <div class="benefit-item">
+            <i class="fas fa-check-circle"></i>
+            <span>Flexible pickup and drop-off points</span>
+          </div>
+        </div>
+        
+        <div class="bg-blue-50 rounded-lg p-4 mb-6">
+          <h3 class="font-semibold mb-2">Order Summary</h3>
+          <div class="summary-item">
+            <span>Selected Plan:</span>
+            <span id="selectedPlan">None</span>
+          </div>
+          <div class="summary-item">
+            <span>Price:</span>
+            <span id="planPrice" class="text-blue-700">₦0</span>
+          </div>
+        </div>
+        
+        <div class="mb-6">
+          <div class="flex items-center">
+            <input type="checkbox" id="agreeTerms" class="h-5 w-5 text-blue-700 focus:ring-blue-500 border-gray-300 rounded" required>
+            <label for="agreeTerms" class="ml-2 block text-sm">
+              I agree to the <a href="#" class="text-blue-600 hover:underline">Terms and Conditions</a> and <a href="#" class="text-blue-600 hover:underline">Subscription Policy</a>
+            </label>
+          </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-block">
+          <i class="fas fa-credit-card mr-2"></i>Subscribe & Proceed to Payment
+        </button>
       </div>
-
-      <div>
-        <p class="font-semibold mb-1">
-          Selected Plan: <span id="planPrice" class="text-blue-700">₦700</span>
-        </p>
-      </div>
-
-      <button type="submit" class="bg-blue-700 text-white px-6 py-2 rounded hover:bg-blue-800 w-full flex items-center justify-center">
-        <i class="fas fa-receipt mr-2"></i>Subscribe &amp; Proceed to Payment
-      </button>
-    </form>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer mt-6">
+      <p>Designed and Developed by <span class="font-semibold">Vend Agency</span></p>
+    </div>
   </div>
 
   <script>
-    const radios        = document.querySelectorAll('input[name="sub_type"]');
-    const planText      = document.getElementById('planPrice');
-
-  
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      
+      // Update icon
+      const icon = themeToggle.querySelector('i');
+      if (newTheme === 'dark') {
+        icon.classList.remove('fa-moon');
+        icon.classList.add('fa-sun');
+      } else {
+        icon.classList.remove('fa-sun');
+        icon.classList.add('fa-moon');
+      }
+    });
+    
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    html.setAttribute('data-theme', savedTheme);
+    
+    // Update theme toggle icon
+    const icon = themeToggle.querySelector('i');
+    if (savedTheme === 'dark') {
+      icon.classList.remove('fa-moon');
+      icon.classList.add('fa-sun');
+    }
+    
+    // Toast notification
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = `toast toast-${type}`;
+      toast.classList.add('show');
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+    
+    // Plan selection
+    let selectedPlanType = '';
+    
     const prices = {
       seat_weekly: '₦700',
       seat_monthly: '₦3,700',
       cab_weekly: '₦3,750',
       cab_monthly: '₦15,000'
     };
+    
     const labels = {
-      seat_weekly: 'Weekly (₦700)',
-      seat_monthly: 'Monthly (₦3,700)',
-      cab_weekly: 'Weekly (₦3,750)',
-      cab_monthly: 'Monthly (₦15,000)'
+      seat_weekly: 'Weekly Per Seat (₦700)',
+      seat_monthly: 'Monthly Per Seat (₦3,700)',
+      cab_weekly: 'Weekly Full Cab (₦3,750)',
+      cab_monthly: 'Monthly Full Cab (₦15,000)'
     };
-
- const payLinks = {
+    
+    const payLinks = {
       seat_weekly:   'https://test-checkout.korapay.com/pay/yy8TVCQ6vkgDg4J',
       seat_monthly:  'https://test-checkout.korapay.com/pay/xGdeaj5vI7zOoLm',
       cab_weekly:    'https://test-checkout.korapay.com/pay/xGdeaj5vI7zOo',
       cab_monthly:   'https://test-checkout.korapay.com/pay/5yOXOiXWOxRca0t'
     };
-
-   
-    radios.forEach(radio => {
-      radio.addEventListener('change', () => {
-        planText.textContent = prices[radio.value];
+    
+    function selectPlan(planType) {
+      // Remove selected class from all plan cards
+      document.querySelectorAll('.plan-card').forEach(card => {
+        card.classList.remove('selected');
       });
-    });
-
-   
+      
+      // Add selected class to clicked card
+      event.currentTarget.classList.add('selected');
+      selectedPlanType = planType;
+      
+      // Update price display
+      document.getElementById('planPrice').textContent = prices[planType];
+      document.getElementById('selectedPlan').textContent = labels[planType];
+    }
+    
+    // Form submission
     document.getElementById('subscriptionForm').addEventListener('submit', function(e) {
       e.preventDefault();
-
-      const name  = document.getElementById('fullName').value;
-      const phone = document.getElementById('phoneNumber').value;
-      const type  = document.querySelector('input[name="sub_type"]:checked').value;
+      
+      // Validate form
+      const fullName = document.getElementById('fullName').value;
+      const phoneNumber = document.getElementById('phoneNumber').value;
+      const email = document.getElementById('email').value;
+      const hostel = document.getElementById('hostel').value;
+      
+      if (!fullName || !phoneNumber || !email || !hostel) {
+        showToast('Please fill in all required fields', 'error');
+        return;
+      }
+      
+      if (!selectedPlanType) {
+        showToast('Please select a subscription plan', 'error');
+        return;
+      }
+      
+      if (!document.getElementById('agreeTerms').checked) {
+        showToast('Please agree to the terms and conditions', 'error');
+        return;
+      }
+      
+      // Validate email format
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        showToast('Please enter a valid email address', 'error');
+        return;
+      }
+      
+      // Get form data
+      const studentId = document.getElementById('studentId').value;
+      const type = selectedPlanType;
       const price = prices[type];
-
       
-      
+      // Calculate expiry date
       const today = new Date();
       const expiry = new Date(today);
       if (type.includes('weekly')) expiry.setDate(today.getDate() + 7);
       else expiry.setDate(today.getDate() + 30);
-
-    
+      
+      // Save to history
       const history = JSON.parse(localStorage.getItem('cobem_history') || '[]');
       history.push({
         service: 'School Run Subscription',
@@ -129,22 +589,38 @@
         amount: price,
         status: 'Pending',
         expires: expiry.toISOString().slice(0,10),
-        name, phone
+        name: fullName,
+        phone: phoneNumber,
+        email: email,
+        studentId: studentId,
+        hostel: hostel,
+        subscriptionType: type
       });
       localStorage.setItem('cobem_history', JSON.stringify(history));
-
-    
-      const link = payLinks[type];
-      if (link) window.location.href = link;
-      else alert('Payment link not configured for this plan.');
+      
+      // Show success message
+      showToast('Subscription confirmed! Redirecting to payment...');
+      
+      // Redirect to payment
+      setTimeout(() => {
+        const link = payLinks[type];
+        if (link) window.location.href = link;
+        else showToast('Payment link not configured for this plan.', 'error');
+      }, 2000);
     });
-
- 
-    const saved = localStorage.getItem('theme');
-    if (saved) document.documentElement.setAttribute('data-theme', saved);
+    
+    // Terms and conditions links (placeholder functionality)
+    document.querySelectorAll('a[href="#"]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        showToast('Terms and conditions page will be implemented soon!');
+      });
+    });
   </script>
-
 </body>
 </html>
+
+
+
 
 
