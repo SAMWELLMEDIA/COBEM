@@ -7,6 +7,13 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
+    :root {
+      --primary: #1d4ed8;
+      --secondary: #3b82f6;
+      --light: #dbeafe;
+      --dark: #1e3a8a;
+    }
+    
     html[data-theme='dark'] body {
       background-color: #1e293b;
       color: #f8fafc;
@@ -14,133 +21,687 @@
     html[data-theme='dark'] .bg-white {
       background-color: #334155;
     }
+    html[data-theme='dark'] .text-blue-900 {
+      color: #e0f2fe;
+    }
+    html[data-theme='dark'] .text-gray-600 {
+      color: #cbd5e1;
+    }
+    html[data-theme='dark'] .border-gray-300 {
+      border-color: #475569;
+    }
+    html[data-theme='dark'] .bg-gray-100 {
+      background-color: #1e293b;
+    }
+    html[data-theme='dark'] .bg-blue-50 {
+      background-color: #1e293b;
+    }
+    
+    .booking-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .form-input {
+      transition: all 0.3s ease;
+    }
+    
+    .form-input:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(29, 78, 216, 0.2);
+    }
+    
+    .route-card {
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    
+    .route-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    
+    .route-card.selected {
+      border-color: var(--primary);
+      background-color: var(--light);
+    }
+    
+    .booking-type-card {
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    
+    .booking-type-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    
+    .booking-type-card.selected {
+      border-color: var(--primary);
+      background-color: var(--light);
+    }
+    
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: white;
+      color: var(--primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 100;
+    }
+    
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 1rem 1.5rem;
+      border-radius: 0.5rem;
+      color: white;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    
+    .toast-success {
+      background-color: #10b981;
+    }
+    
+    .toast-error {
+      background-color: #ef4444;
+    }
+    
+    .info-card {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      border-left: 4px solid var(--primary);
+    }
+    
+    html[data-theme='dark'] .info-card {
+      background: linear-gradient(135deg, #1e293b, #334155);
+    }
+    
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.3);
+    }
+    
+    .btn-block {
+      width: 100%;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: #6b7280;
+      font-size: 0.875rem;
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.8s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .price-tag {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--primary);
+    }
+    
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    
+    .summary-item:last-child {
+      border-bottom: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    
+    .route-info {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+    
+    .route-info i {
+      color: var(--primary);
+      margin-right: 0.75rem;
+    }
+    
+    .time-slot {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      background-color: #f3f4f6;
+      color: #4b5563;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin: 0.25rem;
+    }
+    
+    .time-slot:hover {
+      background-color: var(--light);
+      color: var(--primary);
+    }
+    
+    .time-slot.selected {
+      background-color: var(--primary);
+      color: white;
+    }
+    
+    .popular-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background-color: #ef4444;
+      color: white;
+      padding: 0.25rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
   </style>
 </head>
-<body class="font-sans bg-gray-100 text-blue-900">
-
-  <div class="max-w-2xl mx-auto p-6 mt-8 bg-white rounded shadow">
-    <h1 class="text-2xl font-bold mb-4">🚕 Book a Cab</h1>
-
-    <form id="cabBookingForm" class="space-y-4">
-      <div>
-        <label class="block mb-1 font-semibold">Select Pickup Hostel</label>
-        <select id="hostel" class="w-full border border-gray-300 p-2 rounded" required>
-          <option value="">-- Choose Hostel --</option>
-          <option value="Hall 1">Hall 1</option>
-          <option value="Hall 2">Hall 2</option>
-          <option value="Hall 3">Hall 3</option>
-          <option value="Hall 4">Hall 4</option>
-          <option value="Hall 5">Hall 5</option>
-          <option value="Hall 6">Hall 6</option>
-          <option value="Hall 7">Hall 7</option>
-          <option value="Hall 8">Hall 8</option>
-        </select>
-      </div>
-
-      <div>
-        <label class="block mb-1 font-semibold">Destination</label>
-        <select id="destination" class="w-full border border-gray-300 p-2 rounded" required>
-          <option value="">-- Select destination --</option>
-          <option value="Admin">Admin</option>
-          <option value="Faculty">Faculty</option>
-          <option value="Sick Bay">Sick Bay</option>
-          <option value="Tetfund">Tetfund</option>
-          <option value="School Gate">School Gate</option>
-          <option value="Hall 1">Hall 1</option>
-          <option value="Hall 2">Hall 2</option>
-          <option value="Hall 3">Hall 3</option>
-          <option value="Hall 4">Hall 4</option>
-          <option value="Hall 5">Hall 5</option>
-          <option value="Hall 6">Hall 6</option>
-          <option value="Hall 7">Hall 7</option>
-          <option value="Hall 8">Hall 8</option>
-        </select>
-      </div>
-
-      <div>
-        <label class="block mb-1 font-semibold">Departure Time</label>
-        <input id="time" type="time" class="w-full border border-gray-300 p-2 rounded" required>
-      </div>
-
-      <div>
-        <label class="block mb-1 font-semibold">Booking Type</label>
-        <div class="flex space-x-4">
-          <label class="flex items-center space-x-2">
-            <input type="radio" name="type" value="seat" checked>
-            <span>₦150 per seat</span>
-          </label>
-          <label class="flex items-center space-x-2">
-            <input type="radio" name="type" value="full">
-            <span>₦750 full cab</span>
-          </label>
+<body class="font-sans bg-gray-100 text-blue-900 min-h-screen">
+  <!-- Theme Toggle -->
+  <div class="theme-toggle" id="themeToggle">
+    <i class="fas fa-moon"></i>
+  </div>
+  
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+  
+  <div class="booking-container p-4 md:p-6">
+    <!-- Header -->
+    <div class="text-center mb-8 fade-in">
+      <h1 class="text-3xl font-bold text-blue-900 mb-2">🚕 Book a Campus Cab</h1>
+      <p class="text-gray-600">Quick and reliable transportation within Edo State University</p>
+    </div>
+    
+    <!-- Form Container -->
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden fade-in" style="animation-delay: 0.2s">
+      <div class="p-6">
+        <h2 class="text-xl font-semibold mb-4">
+          <i class="fas fa-route mr-2 text-blue-700"></i> Trip Details
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block mb-1 font-semibold" for="hostel">Select Pickup Hostel</label>
+            <select id="hostel" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+              <option value="">-- Choose Hostel --</option>
+              <option value="Hall 1">Hall 1</option>
+              <option value="Hall 2">Hall 2</option>
+              <option value="Hall 3">Hall 3</option>
+              <option value="Hall 4">Hall 4</option>
+              <option value="Hall 5">Hall 5</option>
+              <option value="Hall 6">Hall 6</option>
+              <option value="Hall 7">Hall 7</option>
+              <option value="Hall 8">Hall 8</option>
+            </select>
+          </div>
+          <div>
+            <label class="block mb-1 font-semibold" for="destination">Destination</label>
+            <select id="destination" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+              <option value="">-- Select destination --</option>
+              <option value="Admin">Admin</option>
+              <option value="Faculty">Faculty</option>
+              <option value="Sick Bay">Sick Bay</option>
+              <option value="Tetfund">Tetfund</option>
+              <option value="School Gate">School Gate</option>
+              <option value="Hall 1">Hall 1</option>
+              <option value="Hall 2">Hall 2</option>
+              <option value="Hall 3">Hall 3</option>
+              <option value="Hall 4">Hall 4</option>
+              <option value="Hall 5">Hall 5</option>
+              <option value="Hall 6">Hall 6</option>
+              <option value="Hall 7">Hall 7</option>
+              <option value="Hall 8">Hall 8</option>
+            </select>
+          </div>
         </div>
+        
+        <!-- Popular Routes -->
+        <div class="mb-6">
+          <label class="block mb-2 font-semibold">Popular Routes</label>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div class="route-card popular-route bg-white border border-gray-200 rounded-lg p-3 text-center relative" onclick="selectRoute('Hall 8', 'Faculty')">
+              <span>Hall 8 → Faculty</span>
+              <div class="popular-badge">Popular</div>
+            </div>
+            <div class="route-card bg-white border border-gray-200 rounded-lg p-3 text-center" onclick="selectRoute('Hall 3', 'Admin')">
+              <span>Hall 3 → Admin</span>
+            </div>
+            <div class="route-card bg-white border border-gray-200 rounded-lg p-3 text-center" onclick="selectRoute('Hall 5', 'Faculty')">
+              <span>Hall 5 → Faculty</span>
+            </div>
+            <div class="route-card bg-white border border-gray-200 rounded-lg p-3 text-center" onclick="selectRoute('Hall 2', 'Sick Bay')">
+              <span>Hall 2 → Sick Bay</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mb-6">
+          <label class="block mb-2 font-semibold">Departure Time</label>
+          <div class="mb-3">
+            <input id="time" type="time" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+          </div>
+          <div>
+            <p class="text-sm text-gray-600 mb-2">Or select a popular time:</p>
+            <div class="flex flex-wrap">
+              <div class="time-slot" onclick="selectTime('07:00')">7:00 AM</div>
+              <div class="time-slot" onclick="selectTime('08:00')">8:00 AM</div>
+              <div class="time-slot" onclick="selectTime('09:00')">9:00 AM</div>
+              <div class="time-slot" onclick="selectTime('12:00')">12:00 PM</div>
+              <div class="time-slot" onclick="selectTime('14:00')">2:00 PM</div>
+              <div class="time-slot" onclick="selectTime('16:00')">4:00 PM</div>
+            </div>
+          </div>
+        </div>
+        
+        <h2 class="text-xl font-semibold mb-4">
+          <i class="fas fa-couch mr-2 text-blue-700"></i> Booking Type
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div class="booking-type-card bg-white border border-gray-200 rounded-lg overflow-hidden" onclick="selectBookingType('seat')">
+            <div class="bg-gray-100 p-4 text-center">
+              <i class="fas fa-chair text-3xl text-blue-700 mb-2"></i>
+              <h3 class="font-bold text-lg">Per Seat</h3>
+              <div class="price-tag">₦150</div>
+              <div class="text-sm text-gray-600 mt-1">per seat</div>
+            </div>
+            <div class="p-4">
+              <ul class="text-sm space-y-1">
+                <li><i class="fas fa-check text-green-500 mr-2"></i>Share with other passengers</li>
+                <li><i class="fas fa-check text-green-500 mr-2"></i>Available for all routes</li>
+                <li><i class="fas fa-check text-green-500 mr-2"></i>Flexible timing</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="booking-type-card bg-white border border-gray-200 rounded-lg overflow-hidden" onclick="selectBookingType('full')">
+            <div class="bg-gray-100 p-4 text-center">
+              <i class="fas fa-taxi text-3xl text-blue-700 mb-2"></i>
+              <h3 class="font-bold text-lg">Full Cab</h3>
+              <div class="price-tag">₦750</div>
+              <div class="text-sm text-gray-600 mt-1">entire cab</div>
+            </div>
+            <div class="p-4">
+              <ul class="text-sm space-y-1">
+                <li><i class="fas fa-check text-green-500 mr-2"></i>Entire cab to yourself</li>
+                <li><i class="fas fa-check text-green-500 mr-2"></i>Up to 5 passengers</li>
+                <li><i class="fas fa-check text-green-500 mr-2"></i>Privacy and comfort</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+        <h2 class="text-xl font-semibold mb-4">
+          <i class="fas fa-user mr-2 text-blue-700"></i> Passenger Information
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block mb-1 font-semibold" for="name">Your Name</label>
+            <input id="name" type="text" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+          </div>
+          <div>
+            <label class="block mb-1 font-semibold" for="phone">Phone Number</label>
+            <input id="phone" type="tel" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+          </div>
+          <div>
+            <label class="block mb-1 font-semibold" for="email">Email Address</label>
+            <input id="email" type="email" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block mb-1 font-semibold" for="studentId">Student ID (Optional)</label>
+            <input id="studentId" type="text" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g. EDSU/2020/1234">
+          </div>
+        </div>
+        
+        <div class="bg-blue-50 rounded-lg p-4 mb-6">
+          <h3 class="font-semibold mb-2">Booking Summary</h3>
+          <div class="space-y-2">
+            <div class="summary-item">
+              <span>Route:</span>
+              <span id="summaryRoute">Not selected</span>
+            </div>
+            <div class="summary-item">
+              <span>Time:</span>
+              <span id="summaryTime">Not selected</span>
+            </div>
+            <div class="summary-item">
+              <span>Booking Type:</span>
+              <span id="summaryType">Not selected</span>
+            </div>
+            <div class="summary-item">
+              <span>Total:</span>
+              <span id="summaryPrice" class="price-tag">₦0</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="info-card p-4 rounded-lg mb-6">
+          <h3 class="font-semibold mb-2">Cab Service Information</h3>
+          <div class="route-info">
+            <i class="fas fa-info-circle"></i>
+            <span>All our cabs are air-conditioned and well-maintained</span>
+          </div>
+          <div class="route-info">
+            <i class="fas fa-clock"></i>
+            <span>Please be ready at your pickup point 5 minutes before scheduled time</span>
+          </div>
+          <div class="route-info">
+            <i class="fas fa-phone"></i>
+            <span>Driver contact information will be sent 30 minutes before pickup</span>
+          </div>
+          <div class="route-info">
+            <i class="fas fa-calendar-check"></i>
+            <span>Cancellation must be made at least 30 minutes before pickup time</span>
+          </div>
+        </div>
+        
+        <div class="mb-6">
+          <div class="flex items-center">
+            <input type="checkbox" id="agreeTerms" class="h-5 w-5 text-blue-700 focus:ring-blue-500 border-gray-300 rounded" required>
+            <label for="agreeTerms" class="ml-2 block text-sm">
+              I agree to the <a href="#" class="text-blue-600 hover:underline">Terms and Conditions</a> and <a href="#" class="text-blue-600 hover:underline">Cancellation Policy</a>
+            </label>
+          </div>
+        </div>
+        
+        <button
+          type="submit"
+          class="btn btn-primary btn-block"
+        >
+          <i class="fas fa-check mr-2"></i>
+          Confirm & Proceed to Payment
+        </button>
       </div>
-
-      <div>
-        <label class="block mb-1 font-semibold">Your Name</label>
-        <input id="name" type="text" class="w-full border border-gray-300 p-2 rounded" required>
-      </div>
-
-      <div>
-        <label class="block mb-1 font-semibold">Phone Number</label>
-        <input id="phone" type="tel" class="w-full border border-gray-300 p-2 rounded" required>
-      </div>
-
-      <button
-        type="submit"
-        class="bg-blue-700 text-white px-6 py-2 rounded hover:bg-blue-800 w-full flex items-center justify-center"
-      >
-        <i class="fas fa-check mr-2"></i>
-        Confirm &amp; Proceed to Payment
-      </button>
-    </form>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer mt-6">
+      <p>Designed and Developed by <span class="font-semibold">Vend Agency</span></p>
+    </div>
   </div>
 
   <script>
-   
-    const saved = localStorage.getItem('theme');
-    if (saved) document.documentElement.setAttribute('data-theme', saved);
-
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      
+      // Update icon
+      const icon = themeToggle.querySelector('i');
+      if (newTheme === 'dark') {
+        icon.classList.remove('fa-moon');
+        icon.classList.add('fa-sun');
+      } else {
+        icon.classList.remove('fa-sun');
+        icon.classList.add('fa-moon');
+      }
+    });
+    
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    html.setAttribute('data-theme', savedTheme);
+    
+    // Update theme toggle icon
+    const icon = themeToggle.querySelector('i');
+    if (savedTheme === 'dark') {
+      icon.classList.remove('fa-moon');
+      icon.classList.add('fa-sun');
+    }
+    
+    // Toast notification
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = `toast toast-${type}`;
+      toast.classList.add('show');
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+    
+    // Route selection
+    function selectRoute(hostel, destination) {
+      document.getElementById('hostel').value = hostel;
+      document.getElementById('destination').value = destination;
+      updateSummary();
+      
+      // Remove selected class from all route cards
+      document.querySelectorAll('.route-card').forEach(card => {
+        card.classList.remove('selected');
+      });
+      
+      // Add selected class to clicked card
+      event.currentTarget.classList.add('selected');
+    }
+    
+    // Time selection
+    function selectTime(time) {
+      document.getElementById('time').value = time;
+      updateSummary();
+      
+      // Remove selected class from all time slots
+      document.querySelectorAll('.time-slot').forEach(slot => {
+        slot.classList.remove('selected');
+      });
+      
+      // Add selected class to clicked time slot
+      event.currentTarget.classList.add('selected');
+    }
+    
+    // Booking type selection
+    let selectedBookingType = '';
+    
+    function selectBookingType(type) {
+      selectedBookingType = type;
+      updateSummary();
+      
+      // Remove selected class from all booking type cards
+      document.querySelectorAll('.booking-type-card').forEach(card => {
+        card.classList.remove('selected');
+      });
+      
+      // Add selected class to clicked card
+      event.currentTarget.classList.add('selected');
+      
+      // Update radio button
+      document.querySelector(`input[name="type"][value="${type}"]`).checked = true;
+    }
+    
+    // Update summary
+    function updateSummary() {
+      const hostel = document.getElementById('hostel').value;
+      const destination = document.getElementById('destination').value;
+      const time = document.getElementById('time').value;
+      const type = document.querySelector('input[name="type"]:checked')?.value || selectedBookingType;
+      
+      // Update route
+      if (hostel && destination) {
+        document.getElementById('summaryRoute').textContent = `${hostel} → ${destination}`;
+      } else {
+        document.getElementById('summaryRoute').textContent = 'Not selected';
+      }
+      
+      // Update time
+      if (time) {
+        // Format time for display
+        const [hours, minutes] = time.split(':');
+        const hour = parseInt(hours);
+        const ampm = hour >= 12 ? 'PM' : 'AM';
+        const displayHour = hour % 12 || 12;
+        document.getElementById('summaryTime').textContent = `${displayHour}:${minutes} ${ampm}`;
+      } else {
+        document.getElementById('summaryTime').textContent = 'Not selected';
+      }
+      
+      // Update type and price
+      if (type) {
+        if (type === 'seat') {
+          document.getElementById('summaryType').textContent = 'Per Seat (₦150)';
+          document.getElementById('summaryPrice').textContent = '₦150';
+        } else {
+          document.getElementById('summaryType').textContent = 'Full Cab (₦750)';
+          document.getElementById('summaryPrice').textContent = '₦750';
+        }
+      } else {
+        document.getElementById('summaryType').textContent = 'Not selected';
+        document.getElementById('summaryPrice').textContent = '₦0';
+      }
+    }
+    
+    // Add event listeners for summary updates
+    document.getElementById('hostel').addEventListener('change', updateSummary);
+    document.getElementById('destination').addEventListener('change', updateSummary);
+    document.getElementById('time').addEventListener('change', updateSummary);
+    document.querySelectorAll('input[name="type"]').forEach(radio => {
+      radio.addEventListener('change', updateSummary);
+    });
+    
+    // Form submission
     document.getElementById('cabBookingForm').addEventListener('submit', function(e) {
       e.preventDefault();
-
-      const hostel      = document.getElementById('hostel').value;
-      const destination = document.getElementById('destination').value;
-      const time        = document.getElementById('time').value;
-      const type        = document.querySelector('input[name="type"]:checked').value;
-      const name        = document.getElementById('name').value;
-      const phone       = document.getElementById('phone').value;
-
-      const price = type === 'seat' ? '₦150' : '₦750';
-
       
-      const payLinkSeat = 'https://test-checkout.korapay.com/pay/J4L3V7t0zUqSAU5';
-      const payLinkFull = 'https://test-checkout.korapay.com/pay/OBHBR46LxWtrVUi';
-      const redirectURL = (type === 'seat') ? payLinkSeat : payLinkFull;
-
-
+      // Validate form
+      const hostel = document.getElementById('hostel').value;
+      const destination = document.getElementById('destination').value;
+      const time = document.getElementById('time').value;
+      const type = document.querySelector('input[name="type"]:checked').value;
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      
+      if (!hostel || !destination || !time || !name || !phone) {
+        showToast('Please fill in all required fields', 'error');
+        return;
+      }
+      
+      if (!document.getElementById('agreeTerms').checked) {
+        showToast('Please agree to the terms and conditions', 'error');
+        return;
+      }
+      
+      // Validate email if provided
+      const email = document.getElementById('email').value;
+      if (email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          showToast('Please enter a valid email address', 'error');
+          return;
+        }
+      }
+      
+      // Get form data
+      const studentId = document.getElementById('studentId').value;
+      const price = type === 'seat' ? '₦150' : '₦750';
+      
+      // Create booking details
+      const details = `${hostel} → ${destination} @ ${time}`;
+      
+      // Save to history
       const history = JSON.parse(localStorage.getItem('cobem_history') || '[]');
       history.push({
         service: 'Cab Booking',
-        details: `${hostel} → ${destination} @ ${time}`,
+        details: details,
         date: new Date().toISOString().slice(0,10),
         amount: price,
         status: 'Pending',
-        name,
-        phone
+        name: name,
+        phone: phone,
+        email: email,
+        studentId: studentId,
+        hostel: hostel,
+        destination: destination,
+        time: time,
+        bookingType: type
       });
       localStorage.setItem('cobem_history', JSON.stringify(history));
-
       
-      if (typeof incrementCabOccupancy === 'function') {
+      // Increment cab occupancy if seat booking
+      if (type === 'seat' && typeof incrementCabOccupancy === 'function') {
         incrementCabOccupancy();
       }
-
-      alert(`Cab booked (${price})! Redirecting to payment...`);
-
       
-      window.location.href = redirectURL;
+      // Show success message
+      showToast(`Cab booked successfully! Redirecting to payment...`);
+      
+      // Redirect to payment
+      setTimeout(() => {
+        const payLinkSeat = 'https://test-checkout.korapay.com/pay/J4L3V7t0zUqSAU5';
+        const payLinkFull = 'https://test-checkout.korapay.com/pay/OBHBR46LxWtrVUi';
+        const redirectURL = (type === 'seat') ? payLinkSeat : payLinkFull;
+        window.location.href = redirectURL;
+      }, 2000);
     });
+    
+    // Terms and conditions links (placeholder functionality)
+    document.querySelectorAll('a[href="#"]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        showToast('Terms and conditions page will be implemented soon!');
+      });
+    });
+    
+    // Set minimum time to current time
+    const now = new Date();
+    const currentHour = now.getHours().toString().padStart(2, '0');
+    const currentMinute = now.getMinutes().toString().padStart(2, '0');
+    const currentTime = `${currentHour}:${currentMinute}`;
+    
+    document.getElementById('time').setAttribute('min', currentTime);
   </script>
 </body>
 </html>
+
