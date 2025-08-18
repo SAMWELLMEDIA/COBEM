@@ -7,6 +7,13 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
+    :root {
+      --primary: #1d4ed8;
+      --secondary: #3b82f6;
+      --light: #dbeafe;
+      --dark: #1e3a8a;
+    }
+    
     html[data-theme='dark'] body {
       background-color: #1e293b;
       color: #f8fafc;
@@ -14,79 +21,479 @@
     html[data-theme='dark'] .bg-white {
       background-color: #334155;
     }
+    html[data-theme='dark'] .text-blue-900 {
+      color: #e0f2fe;
+    }
+    html[data-theme='dark'] .text-gray-600 {
+      color: #cbd5e1;
+    }
+    html[data-theme='dark'] .border-gray-300 {
+      border-color: #475569;
+    }
+    html[data-theme='dark'] .bg-gray-100 {
+      background-color: #1e293b;
+    }
+    html[data-theme='dark'] .bg-blue-50 {
+      background-color: #1e293b;
+    }
+    
+    .courier-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .form-input {
+      transition: all 0.3s ease;
+    }
+    
+    .form-input:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(29, 78, 216, 0.2);
+    }
+    
+    .city-card {
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    
+    .city-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    
+    .city-card.selected {
+      border-color: var(--primary);
+      background-color: var(--light);
+    }
+    
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: white;
+      color: var(--primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 100;
+    }
+    
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 1rem 1.5rem;
+      border-radius: 0.5rem;
+      color: white;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    
+    .toast-success {
+      background-color: #10b981;
+    }
+    
+    .toast-error {
+      background-color: #ef4444;
+    }
+    
+    .info-card {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      border-left: 4px solid var(--primary);
+    }
+    
+    html[data-theme='dark'] .info-card {
+      background: linear-gradient(135deg, #1e293b, #334155);
+    }
+    
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.3);
+    }
+    
+    .btn-block {
+      width: 100%;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: #6b7280;
+      font-size: 0.875rem;
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.8s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .price-tag {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--primary);
+    }
+    
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    
+    .summary-item:last-child {
+      border-bottom: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    
+    .delivery-info {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+    
+    .delivery-info i {
+      color: var(--primary);
+      margin-right: 0.75rem;
+    }
+    
+    .package-type {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      background-color: #f3f4f6;
+      color: #4b5563;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin: 0.25rem;
+    }
+    
+    .package-type:hover {
+      background-color: var(--light);
+      color: var(--primary);
+    }
+    
+    .package-type.selected {
+      background-color: var(--primary);
+      color: white;
+    }
+    
+    .popular-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background-color: #ef4444;
+      color: white;
+      padding: 0.25rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
   </style>
 </head>
-<body class="font-sans bg-gray-100 text-blue-900">
-
-  <div class="max-w-2xl mx-auto p-6 mt-8 bg-white rounded shadow">
-    <h1 class="text-2xl font-bold mb-4">📦 Request Courier Service</h1>
-
-    <form id="courierForm" class="space-y-4">
-      <div>
-        <label class="block mb-1 font-semibold" for="senderName">Sender Name</label>
-        <input type="text" id="senderName" class="w-full border border-gray-300 p-2 rounded" required>
+<body class="font-sans bg-gray-100 text-blue-900 min-h-screen">
+  <!-- Theme Toggle -->
+  <div class="theme-toggle" id="themeToggle">
+    <i class="fas fa-moon"></i>
+  </div>
+  
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+  
+  <div class="courier-container p-4 md:p-6">
+    <!-- Header -->
+    <div class="text-center mb-8 fade-in">
+      <h1 class="text-3xl font-bold text-blue-900 mb-2">📦 Request Courier Service</h1>
+      <p class="text-gray-600">Fast and reliable delivery to major cities across Nigeria</p>
+    </div>
+    
+    <!-- Form Container -->
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden fade-in" style="animation-delay: 0.2s">
+      <div class="p-6">
+        <h2 class="text-xl font-semibold mb-4">
+          <i class="fas fa-user mr-2 text-blue-700"></i> Sender Information
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block mb-1 font-semibold" for="senderName">Sender Name</label>
+            <input type="text" id="senderName" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+          </div>
+          <div>
+            <label class="block mb-1 font-semibold" for="senderPhone">Sender Phone</label>
+            <input type="tel" id="senderPhone" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+          </div>
+          <div>
+            <label class="block mb-1 font-semibold" for="senderEmail">Email Address</label>
+            <input type="email" id="senderEmail" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block mb-1 font-semibold" for="studentId">Student ID (Optional)</label>
+            <input type="text" id="studentId" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g. EDSU/2020/1234">
+          </div>
+        </div>
+        
+        <h2 class="text-xl font-semibold mb-4">
+          <i class="fas fa-map-marker-alt mr-2 text-blue-700"></i> Pickup & Delivery Details
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block mb-1 font-semibold" for="pickupLocation">Pickup Location</label>
+            <input type="text" id="pickupLocation" placeholder="e.g. Hall 3, Campus" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+          </div>
+          <div>
+            <label class="block mb-1 font-semibold" for="recipientName">Recipient Name</label>
+            <input type="text" id="recipientName" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+          </div>
+          <div>
+            <label class="block mb-1 font-semibold" for="recipientPhone">Recipient Phone</label>
+            <input type="tel" id="recipientPhone" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+          </div>
+          <div>
+            <label class="block mb-1 font-semibold" for="recipientAddress">Delivery Address</label>
+            <input type="text" id="recipientAddress" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+          </div>
+        </div>
+        
+        <!-- Popular Destinations -->
+        <div class="mb-6">
+          <label class="block mb-2 font-semibold">Popular Destinations</label>
+          <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+            <div class="city-card bg-white border border-gray-200 rounded-lg p-3 text-center relative" onclick="selectCity('Auchi')">
+              <span>Auchi</span>
+              <div class="text-sm text-gray-600 mt-1">₦3,000</div>
+            </div>
+            <div class="city-card bg-white border border-gray-200 rounded-lg p-3 text-center relative" onclick="selectCity('Benin')">
+              <span>Benin</span>
+              <div class="text-sm text-gray-600 mt-1">₦7,000</div>
+            </div>
+            <div class="city-card bg-white border border-gray-200 rounded-lg p-3 text-center relative" onclick="selectCity('Lagos')">
+              <span>Lagos</span>
+              <div class="popular-badge">Popular</div>
+              <div class="text-sm text-gray-600 mt-1">₦15,000</div>
+            </div>
+            <div class="city-card bg-white border border-gray-200 rounded-lg p-3 text-center relative" onclick="selectCity('Abuja')">
+              <span>Abuja</span>
+              <div class="text-sm text-gray-600 mt-1">₦12,000</div>
+            </div>
+            <div class="city-card bg-white border border-gray-200 rounded-lg p-3 text-center relative" onclick="selectCity('Port Harcourt')">
+              <span>Port Harcourt</span>
+              <div class="text-sm text-gray-600 mt-1">₦10,000</div>
+            </div>
+          </div>
+          
+          <div class="mt-4">
+            <label class="block mb-1 font-semibold" for="cityInput">Or Select Another City</label>
+            <input
+              list="cities"
+              id="cityInput"
+              class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="Type or scroll to choose city"
+              required
+            />
+            <datalist id="cities">
+              <option value="Auchi">
+              <option value="Benin">
+              <option value="Lagos">
+              <option value="Abuja">
+              <option value="Port Harcourt">
+              <option value="Kano">
+              <option value="Ibadan">
+              <option value="Enugu">
+              <option value="Calabar">
+              <option value="Warri">
+              <option value="Uyo">
+            </datalist>
+          </div>
+        </div>
+        
+        <h2 class="text-xl font-semibold mb-4">
+          <i class="fas fa-box mr-2 text-blue-700"></i> Package Information
+        </h2>
+        
+        <div class="mb-6">
+          <label class="block mb-2 font-semibold">Package Type</label>
+          <div class="flex flex-wrap">
+            <div class="package-type" onclick="selectPackageType('document')">Documents</div>
+            <div class="package-type" onclick="selectPackageType('small')">Small Package</div>
+            <div class="package-type" onclick="selectPackageType('medium')">Medium Package</div>
+            <div class="package-type" onclick="selectPackageType('large')">Large Package</div>
+            <div class="package-type" onclick="selectPackageType('fragile')">Fragile Items</div>
+          </div>
+        </div>
+        
+        <div class="mb-6">
+          <label class="block mb-1 font-semibold" for="packageDesc">Package Description</label>
+          <textarea id="packageDesc" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" rows="3" placeholder="Describe your package contents, size, weight, etc." required></textarea>
+        </div>
+        
+        <div class="mb-6">
+          <label class="block mb-1 font-semibold" for="deliveryDate">Preferred Delivery Date</label>
+          <input type="date" id="deliveryDate" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+        </div>
+        
+        <div class="bg-blue-50 rounded-lg p-4 mb-6">
+          <h3 class="font-semibold mb-2">Order Summary</h3>
+          <div class="space-y-2">
+            <div class="summary-item">
+              <span>Destination:</span>
+              <span id="summaryDestination">Not selected</span>
+            </div>
+            <div class="summary-item">
+              <span>Package Type:</span>
+              <span id="summaryPackageType">Not selected</span>
+            </div>
+            <div class="summary-item">
+              <span>Delivery Date:</span>
+              <span id="summaryDeliveryDate">Not selected</span>
+            </div>
+            <div class="summary-item">
+              <span>Delivery Fee:</span>
+              <span id="summaryDeliveryFee" class="price-tag">₦0</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="info-card p-4 rounded-lg mb-6">
+          <h3 class="font-semibold mb-2">Delivery Information</h3>
+          <div class="delivery-info">
+            <i class="fas fa-info-circle"></i>
+            <span>Standard delivery time is 1-3 working days depending on destination</span>
+          </div>
+          <div class="delivery-info">
+            <i class="fas fa-weight"></i>
+            <span>Maximum weight: 20kg per package</span>
+          </div>
+          <div class="delivery-info">
+            <i class="fas fa-ruler-combined"></i>
+            <span>Maximum dimensions: 50cm x 50cm x 50cm</span>
+          </div>
+          <div class="delivery-info">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span>Prohibited items: flammable materials, perishables, illegal substances</span>
+          </div>
+        </div>
+        
+        <div class="mb-6">
+          <div class="flex items-center">
+            <input type="checkbox" id="agreeTerms" class="h-5 w-5 text-blue-700 focus:ring-blue-500 border-gray-300 rounded" required>
+            <label for="agreeTerms" class="ml-2 block text-sm">
+              I agree to the <a href="#" class="text-blue-600 hover:underline">Terms and Conditions</a> and <a href="#" class="text-blue-600 hover:underline">Prohibited Items Policy</a>
+            </label>
+          </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-block">
+          <i class="fas fa-paper-plane mr-2"></i>
+          Request Delivery & Pay
+        </button>
       </div>
-
-      <div>
-        <label class="block mb-1 font-semibold" for="senderPhone">Sender Phone</label>
-        <input type="tel" id="senderPhone" class="w-full border border-gray-300 p-2 rounded" required>
-      </div>
-
-      <div>
-        <label class="block mb-1 font-semibold" for="pickupLocation">Pickup Location</label>
-        <input type="text" id="pickupLocation" placeholder="e.g. Hall 3, Campus" class="w-full border border-gray-300 p-2 rounded" required>
-      </div>
-
-     
-      <div>
-        <label class="block mb-1 font-semibold" for="cityInput">Destination City</label>
-        <input
-          list="cities"
-          id="cityInput"
-          class="w-full border border-gray-300 p-2 rounded"
-          placeholder="Type or scroll to choose city"
-          required
-        />
-        <datalist id="cities">
-          <option value="Auchi">
-          <option value="Benin">
-          <option value="Lagos">
-          <option value="Abuja">
-          <option value="Port Harcourt">
-        </datalist>
-      </div>
-
-      <div>
-        <label class="block mb-1 font-semibold" for="packageDesc">Package Description</label>
-        <textarea id="packageDesc" class="w-full border border-gray-300 p-2 rounded" rows="3" required></textarea>
-      </div>
-
-      <div>
-        <p class="font-semibold mb-1">
-          Estimated Delivery Fee:
-          <span id="deliveryFee" class="text-blue-700">₦0</span>
-        </p>
-      </div>
-
-      <button type="submit"
-              class="bg-blue-700 text-white px-6 py-2 rounded hover:bg-blue-800 w-full flex items-center justify-center">
-        <i class="fas fa-paper-plane mr-2"></i>
-        Request Delivery &amp; Pay
-      </button>
-    </form>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer mt-6">
+      <p>Designed and Developed by <span class="font-semibold">Vend Agency</span></p>
+    </div>
   </div>
 
   <script>
-   
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      
+      // Update icon
+      const icon = themeToggle.querySelector('i');
+      if (newTheme === 'dark') {
+        icon.classList.remove('fa-moon');
+        icon.classList.add('fa-sun');
+      } else {
+        icon.classList.remove('fa-sun');
+        icon.classList.add('fa-moon');
+      }
+    });
+    
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    html.setAttribute('data-theme', savedTheme);
+    
+    // Update theme toggle icon
+    const icon = themeToggle.querySelector('i');
+    if (savedTheme === 'dark') {
+      icon.classList.remove('fa-moon');
+      icon.classList.add('fa-sun');
+    }
+    
+    // Toast notification
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = `toast toast-${type}`;
+      toast.classList.add('show');
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+    
+    // City and fee mapping
     const feeMap = {
       "Auchi": 3000,
       "Benin": 7000,
       "Lagos": 15000,
       "Abuja": 12000,
-      "Port Harcourt": 10000
+      "Port Harcourt": 10000,
+      "Kano": 13000,
+      "Ibadan": 11000,
+      "Enugu": 9000,
+      "Calabar": 9500,
+      "Warri": 8500,
+      "Uyo": 9500
     };
-
-  
+    
     const cityPayLinks = {
       "Auchi":           "https://test-checkout.korapay.com/pay/bQC3iIPlBECw0XX",
       "Benin":           "https://test-checkout.korapay.com/pay/MbnPutTaPHVYfUj",
@@ -94,55 +501,177 @@
       "Abuja":           "https://test-checkout.korapay.com/pay/RglBBxwKfyRkogg",
       "Port Harcourt":   "https://test-checkout.korapay.com/pay/SKrjt339l2Op5kU"
     };
-
-    const cityInput  = document.getElementById('cityInput');
-    const feeDisplay = document.getElementById('deliveryFee');
-
-   
-    cityInput.addEventListener('input', () => {
-      const city = cityInput.value;
+    
+    // City selection
+    function selectCity(city) {
+      document.getElementById('cityInput').value = city;
+      updateSummary();
+      
+      // Remove selected class from all city cards
+      document.querySelectorAll('.city-card').forEach(card => {
+        card.classList.remove('selected');
+      });
+      
+      // Add selected class to clicked card
+      event.currentTarget.classList.add('selected');
+    }
+    
+    // Package type selection
+    let selectedPackageType = '';
+    
+    function selectPackageType(type) {
+      selectedPackageType = type;
+      updateSummary();
+      
+      // Remove selected class from all package types
+      document.querySelectorAll('.package-type').forEach(pkg => {
+        pkg.classList.remove('selected');
+      });
+      
+      // Add selected class to clicked package type
+      event.currentTarget.classList.add('selected');
+    }
+    
+    // Update summary
+    function updateSummary() {
+      const city = document.getElementById('cityInput').value;
+      const deliveryDate = document.getElementById('deliveryDate').value;
+      
+      // Update destination
+      if (city) {
+        document.getElementById('summaryDestination').textContent = city;
+      } else {
+        document.getElementById('summaryDestination').textContent = 'Not selected';
+      }
+      
+      // Update package type
+      if (selectedPackageType) {
+        document.getElementById('summaryPackageType').textContent = selectedPackageType.charAt(0).toUpperCase() + selectedPackageType.slice(1);
+      } else {
+        document.getElementById('summaryPackageType').textContent = 'Not selected';
+      }
+      
+      // Update delivery date
+      if (deliveryDate) {
+        const date = new Date(deliveryDate);
+        const options = { year: 'numeric', month: 'short', day: 'numeric' };
+        document.getElementById('summaryDeliveryDate').textContent = date.toLocaleDateString(undefined, options);
+      } else {
+        document.getElementById('summaryDeliveryDate').textContent = 'Not selected';
+      }
+      
+      // Update delivery fee
       const fee = feeMap[city] || 0;
-      feeDisplay.textContent = `₦${fee.toLocaleString()}`;
-    });
-
+      document.getElementById('summaryDeliveryFee').textContent = `₦${fee.toLocaleString()}`;
+    }
+    
+    // Add event listeners for summary updates
+    document.getElementById('cityInput').addEventListener('input', updateSummary);
+    document.getElementById('deliveryDate').addEventListener('change', updateSummary);
+    
+    // Form submission
     document.getElementById('courierForm').addEventListener('submit', function(e) {
       e.preventDefault();
-
-      const name   = document.getElementById('senderName').value;
-      const phone  = document.getElementById('senderPhone').value;
-      const pickup = document.getElementById('pickupLocation').value;
-      const city   = cityInput.value;
-      const desc   = document.getElementById('packageDesc').value;
-      const fee    = feeMap[city] || 0;
-
       
+      // Validate form
+      const senderName = document.getElementById('senderName').value;
+      const senderPhone = document.getElementById('senderPhone').value;
+      const pickupLocation = document.getElementById('pickupLocation').value;
+      const recipientName = document.getElementById('recipientName').value;
+      const recipientPhone = document.getElementById('recipientPhone').value;
+      const recipientAddress = document.getElementById('recipientAddress').value;
+      const city = document.getElementById('cityInput').value;
+      const packageDesc = document.getElementById('packageDesc').value;
+      const deliveryDate = document.getElementById('deliveryDate').value;
+      
+      if (!senderName || !senderPhone || !pickupLocation || !recipientName || 
+          !recipientPhone || !recipientAddress || !city || !packageDesc || !deliveryDate) {
+        showToast('Please fill in all required fields', 'error');
+        return;
+      }
+      
+      if (!document.getElementById('agreeTerms').checked) {
+        showToast('Please agree to the terms and conditions', 'error');
+        return;
+      }
+      
+      // Validate email if provided
+      const senderEmail = document.getElementById('senderEmail').value;
+      if (senderEmail) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(senderEmail)) {
+          showToast('Please enter a valid email address', 'error');
+          return;
+        }
+      }
+      
+      // Validate delivery date
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const selectedDate = new Date(deliveryDate);
+      
+      if (selectedDate < today) {
+        showToast('Delivery date cannot be in the past', 'error');
+        return;
+      }
+      
+      // Get form data
+      const studentId = document.getElementById('studentId').value;
+      const fee = feeMap[city] || 0;
+      
+      // Create booking details
+      const details = `${pickupLocation} → ${city} (${packageDesc})`;
+      
+      // Save to history
       const history = JSON.parse(localStorage.getItem('cobem_history') || '[]');
       history.push({
         service: 'Courier Service',
-        details: `${pickup} → ${city} (${desc})`,
-        date: new Date().toISOString().slice(0, 10),
+        details: details,
+        date: new Date().toISOString().slice(0,10),
         amount: `₦${fee.toLocaleString()}`,
         status: 'Pending',
-        name, phone
+        senderName: senderName,
+        senderPhone: senderPhone,
+        senderEmail: senderEmail,
+        studentId: studentId,
+        pickupLocation: pickupLocation,
+        recipientName: recipientName,
+        recipientPhone: recipientPhone,
+        recipientAddress: recipientAddress,
+        destination: city,
+        packageDesc: packageDesc,
+        deliveryDate: deliveryDate,
+        packageType: selectedPackageType
       });
       localStorage.setItem('cobem_history', JSON.stringify(history));
-
-      alert(`Delivery requested! Fee ₦${fee.toLocaleString()}. Redirecting to payment...`);
-
       
-      const payLink = cityPayLinks[city];
-      if (payLink) {
-        window.location.href = payLink;
-      } else {
-        alert('Payment link for this city is not configured.');
-      }
+      // Show success message
+      showToast(`Delivery requested! Redirecting to payment...`);
+      
+      // Redirect to payment
+      setTimeout(() => {
+        const payLink = cityPayLinks[city];
+        if (payLink) {
+          window.location.href = payLink;
+        } else {
+          showToast('Payment link for this city is not configured yet', 'error');
+        }
+      }, 2000);
     });
-
     
-    const saved = localStorage.getItem('theme');
-    if (saved) document.documentElement.setAttribute('data-theme', saved);
+    // Terms and conditions links (placeholder functionality)
+    document.querySelectorAll('a[href="#"]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        showToast('Terms and conditions page will be implemented soon!');
+      });
+    });
+    
+    // Set minimum date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('deliveryDate').setAttribute('min', today);
   </script>
-
 </body>
 </html>
+
 
