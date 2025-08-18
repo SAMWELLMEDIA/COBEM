@@ -5,60 +5,321 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Login - COBEM LOGISTICS</title>
   <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gradient-to-br from-blue-600 to-blue-400 min-h-screen flex items-center justify-center text-white">
-
-  <div class="bg-white text-blue-900 rounded-xl shadow-lg p-8 w-full max-w-md">
-    <h2 class="text-2xl font-bold mb-4 text-center">Login to COBEM LOGISTICS</h2>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --secondary: #3b82f6;
+      --light: #dbeafe;
+      --dark: #1e3a8a;
+    }
     
-    <form onsubmit="loginUser(event)">
-      <input
-        type="text"
-        id="login-username"
-        class="w-full mb-4 px-4 py-2 border border-blue-300 rounded-md"
-        placeholder="Username"
-        required
-      />
-      <input
-        type="password"
-        id="login-password"
-        class="w-full mb-6 px-4 py-2 border border-blue-300 rounded-md"
-        placeholder="Password"
-        required
-      />
+    body {
+      background: linear-gradient(135deg, #0c4a6e, #1e40af, #1d4ed8);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .login-container {
+      backdrop-filter: blur(10px);
+      background-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+    
+    .form-input {
+      transition: all 0.3s ease;
+    }
+    
+    .form-input:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(29, 78, 216, 0.2);
+    }
+    
+    .login-btn {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: all 0.3s ease;
+    }
+    
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(29, 78, 216, 0.3);
+    }
+    
+    .login-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+    
+    .logo-container {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.8s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .loader {
+      display: none;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top: 3px solid white;
+      width: 20px;
+      height: 20px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .error-message {
+      display: none;
+      animation: shake 0.5s;
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+      20%, 40%, 60%, 80% { transform: translateX(5px); }
+    }
+    
+    .social-login-btn {
+      transition: all 0.3s ease;
+    }
+    
+    .social-login-btn:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center p-4">
+  <!-- Background Elements -->
+  <div class="absolute inset-0 overflow-hidden">
+    <div class="absolute -top-40 -right-40 w-80 h-80 bg-blue-400 rounded-full opacity-20 blur-3xl"></div>
+    <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-600 rounded-full opacity-20 blur-3xl"></div>
+  </div>
+  
+  <!-- Login Container -->
+  <div class="login-container rounded-2xl shadow-xl p-8 w-full max-w-md z-10 fade-in">
+    <!-- Logo and Title -->
+    <div class="text-center mb-8">
+      <div class="logo-container flex justify-center mb-4">
+        <div class="bg-blue-100 p-4 rounded-full">
+          <img src="image/LOGO - Copy.jpeg" alt="COBEM Logo" class="h-20 w-20 rounded-full">
+        </div>
+      </div>
+      <h2 class="text-3xl font-bold text-blue-900 mb-2">Welcome Back</h2>
+      <p class="text-blue-600">Login to your COBEM LOGISTICS account</p>
+    </div>
+    
+    <!-- Error Message -->
+    <div id="errorMessage" class="error-message bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-4 rounded">
+      <p class="font-medium">Invalid username or password</p>
+      <p class="text-sm">Please check your credentials and try again</p>
+    </div>
+    
+    <!-- Login Form -->
+    <form id="loginForm" onsubmit="loginUser(event)">
+      <div class="mb-4">
+        <label for="login-username" class="block text-blue-900 font-medium mb-2">Username</label>
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <i class="fas fa-user text-blue-500"></i>
+          </div>
+          <input
+            type="text"
+            id="login-username"
+            class="form-input w-full pl-10 pr-4 py-3 border border-blue-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Enter your username"
+            required
+          />
+        </div>
+      </div>
+      
+      <div class="mb-6">
+        <label for="login-password" class="block text-blue-900 font-medium mb-2">Password</label>
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <i class="fas fa-lock text-blue-500"></i>
+          </div>
+          <input
+            type="password"
+            id="login-password"
+            class="form-input w-full pl-10 pr-12 py-3 border border-blue-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Enter your password"
+            required
+          />
+          <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 pr-3 flex items-center">
+            <i class="fas fa-eye text-blue-500"></i>
+          </button>
+        </div>
+      </div>
+      
+      <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center">
+          <input
+            id="remember-me"
+            type="checkbox"
+            class="h-4 w-4 text-blue-700 focus:ring-blue-500 border-gray-300 rounded"
+          />
+          <label for="remember-me" class="ml-2 block text-sm text-blue-900">
+            Remember me
+          </label>
+        </div>
+        <a href="#" class="text-sm text-blue-600 hover:text-blue-800 hover:underline">
+          Forgot password?
+        </a>
+      </div>
       
       <button
         type="submit"
-        class="w-full bg-blue-700 hover:bg-blue-800 text-white font-semibold py-2 rounded-md shadow-md transition"
+        id="loginBtn"
+        class="login-btn w-full text-white font-semibold py-3 rounded-lg shadow-md flex items-center justify-center"
       >
-        Login
+        <span id="btnText">Login</span>
+        <div id="btnLoader" class="loader ml-2"></div>
       </button>
     </form>
-
-    <p class="text-sm mt-4 text-center">
-      Don’t have an account?
-      <a href="signup.html" class="text-blue-600 font-semibold hover:underline">Sign up</a>
+    
+    <!-- Divider -->
+    <div class="relative my-6">
+      <div class="absolute inset-0 flex items-center">
+        <div class="w-full border-t border-gray-300"></div>
+      </div>
+      <div class="relative flex justify-center text-sm">
+        <span class="px-2 bg-white text-blue-600">Or continue with</span>
+      </div>
+    </div>
+    
+    <!-- Social Login -->
+    <div class="grid grid-cols-2 gap-3">
+      <button class="social-login-btn flex items-center justify-center gap-2 bg-white border border-gray-300 rounded-lg py-2 text-gray-700 hover:bg-gray-50">
+        <i class="fab fa-google text-red-500"></i>
+        <span>Google</span>
+      </button>
+      <button class="social-login-btn flex items-center justify-center gap-2 bg-white border border-gray-300 rounded-lg py-2 text-gray-700 hover:bg-gray-50">
+        <i class="fab fa-facebook text-blue-600"></i>
+        <span>Facebook</span>
+      </button>
+    </div>
+    
+    <!-- Sign Up Link -->
+    <p class="text-center mt-6 text-blue-900">
+      Don't have an account?
+      <a href="signup.html" class="text-blue-600 font-semibold hover:underline ml-1">Sign up</a>
     </p>
   </div>
-
+  
+  <!-- Footer -->
+  <footer class="absolute bottom-4 left-0 right-0 text-center text-white text-sm">
+    <p>Designed and Developed by <span class="font-semibold">Vend Agency</span></p>
+  </footer>
+  
   <script>
+    // Toggle password visibility
+    document.getElementById('togglePassword').addEventListener('click', function() {
+      const passwordInput = document.getElementById('login-password');
+      const icon = this.querySelector('i');
+      
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        passwordInput.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    });
+    
+    // Login function
     function loginUser(e) {
       e.preventDefault();
+      
+      // Get form values
       const username = document.getElementById("login-username").value;
       const password = document.getElementById("login-password").value;
-
-      const user = JSON.parse(localStorage.getItem("cobem_users") || "[]").find(
-        u => u.username === username && u.password === password
-      );
-
-      if (user) {
-        localStorage.setItem("loggedUser", JSON.stringify(user));
-        window.location.href = "loader.html";
-      } else {
-        alert("Invalid username or password.");
-      }
+      const rememberMe = document.getElementById("remember-me").checked;
+      
+      // Show loading state
+      const loginBtn = document.getElementById("loginBtn");
+      const btnText = document.getElementById("btnText");
+      const btnLoader = document.getElementById("btnLoader");
+      const errorMessage = document.getElementById("errorMessage");
+      
+      loginBtn.disabled = true;
+      btnText.textContent = "Logging in...";
+      btnLoader.style.display = "inline-block";
+      errorMessage.style.display = "none";
+      
+      // Simulate API call
+      setTimeout(() => {
+        // Get users from localStorage
+        const users = JSON.parse(localStorage.getItem("cobem_users") || "[]");
+        const user = users.find(u => u.username === username && u.password === password);
+        
+        if (user) {
+          // Save user session
+          localStorage.setItem("loggedUser", JSON.stringify(user));
+          
+          // Remember username if checked
+          if (rememberMe) {
+            localStorage.setItem("rememberedUser", username);
+          } else {
+            localStorage.removeItem("rememberedUser");
+          }
+          
+          // Redirect to dashboard
+          window.location.href = "loader.html";
+        } else {
+          // Show error message
+          errorMessage.style.display = "block";
+          
+          // Reset button state
+          loginBtn.disabled = false;
+          btnText.textContent = "Login";
+          btnLoader.style.display = "none";
+        }
+      }, 1500);
     }
+    
+    // Check for remembered user
+    window.addEventListener('DOMContentLoaded', () => {
+      const rememberedUser = localStorage.getItem("rememberedUser");
+      if (rememberedUser) {
+        document.getElementById("login-username").value = rememberedUser;
+        document.getElementById("remember-me").checked = true;
+      }
+    });
+    
+    // Social login buttons (placeholder functionality)
+    document.querySelectorAll('.social-login-btn').forEach(button => {
+      button.addEventListener('click', function() {
+        alert('Social login functionality will be implemented soon!');
+      });
+    });
+    
+    // Forgot password link (placeholder functionality)
+    document.querySelector('a[href="#"]').addEventListener('click', function(e) {
+      e.preventDefault();
+      alert('Password reset functionality will be implemented soon!');
+    });
   </script>
 </body>
 </html>
+
+
 
