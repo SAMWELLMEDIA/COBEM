@@ -7,6 +7,13 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
+    :root {
+      --primary: #1d4ed8;
+      --secondary: #3b82f6;
+      --light: #dbeafe;
+      --dark: #1e3a8a;
+    }
+    
     html[data-theme='dark'] body {
       background-color: #1e293b;
       color: #f8fafc;
@@ -14,90 +21,856 @@
     html[data-theme='dark'] .bg-white {
       background-color: #334155;
     }
+    html[data-theme='dark'] .text-blue-900 {
+      color: #e0f2fe;
+    }
+    html[data-theme='dark'] .text-gray-600 {
+      color: #cbd5e1;
+    }
+    html[data-theme='dark'] .border-gray-300 {
+      border-color: #475569;
+    }
+    html[data-theme='dark'] .bg-gray-100 {
+      background-color: #1e293b;
+    }
+    html[data-theme='dark'] .bg-blue-50 {
+      background-color: #1e293b;
+    }
+    
+    .form-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .progress-step {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    
+    .progress-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 2px;
+      background-color: #e2e8f0;
+      z-index: -1;
+    }
+    
+    .progress-step.active::after {
+      background-color: var(--primary);
+    }
+    
+    .step-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #64748b;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .progress-step.active .step-circle {
+      background-color: var(--primary);
+      color: white;
+    }
+    
+    .progress-step.completed .step-circle {
+      background-color: #10b981;
+      color: white;
+    }
+    
+    .form-section {
+      display: none;
+    }
+    
+    .form-section.active {
+      display: block;
+      animation: fadeIn 0.5s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .form-input {
+      transition: all 0.3s ease;
+    }
+    
+    .form-input:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(29, 78, 216, 0.2);
+    }
+    
+    .service-card {
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    
+    .service-card.selected {
+      border-color: var(--primary);
+      background-color: var(--light);
+    }
+    
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: white;
+      color: var(--primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 100;
+    }
+    
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 1rem 1.5rem;
+      border-radius: 0.5rem;
+      color: white;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    
+    .toast-success {
+      background-color: #10b981;
+    }
+    
+    .toast-error {
+      background-color: #ef4444;
+    }
+    
+    .info-card {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      border-left: 4px solid var(--primary);
+    }
+    
+    html[data-theme='dark'] .info-card {
+      background: linear-gradient(135deg, #1e293b, #334155);
+    }
+    
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    
+    .summary-item:last-child {
+      border-bottom: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.3);
+    }
+    
+    .btn-outline {
+      background-color: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    
+    .btn-outline:hover {
+      background-color: var(--light);
+    }
+    
+    .btn-block {
+      width: 100%;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: #6b7280;
+      font-size: 0.875rem;
+    }
   </style>
 </head>
-<body class="font-sans bg-gray-100 text-blue-900">
-
-  <div class="max-w-2xl mx-auto p-6 mt-8 bg-white rounded shadow">
-    <h1 class="text-2xl font-bold mb-4">🧳 Luggage Storage Booking</h1>
-
-    <form id="storageForm" class="space-y-4">
-      <div>
-        <label class="block mb-1 font-semibold" for="fullName">Full Name</label>
-        <input type="text" id="fullName" class="w-full border border-gray-300 p-2 rounded" required>
+<body class="font-sans bg-gray-100 text-blue-900 min-h-screen">
+  <!-- Theme Toggle -->
+  <div class="theme-toggle" id="themeToggle">
+    <i class="fas fa-moon"></i>
+  </div>
+  
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+  
+  <div class="form-container p-4 md:p-6">
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-bold text-blue-900 mb-2">🧳 Luggage Storage Booking</h1>
+      <p class="text-gray-600">Secure storage for your belongings during holidays or travels</p>
+    </div>
+    
+    <!-- Progress Steps -->
+    <div class="flex justify-between mb-8">
+      <div class="progress-step active" id="step1">
+        <div class="step-circle">1</div>
+        <span class="ml-2 text-sm font-medium">Details</span>
       </div>
-
-      <div>
-        <label class="block mb-1 font-semibold" for="phoneNumber">Phone Number</label>
-        <input type="tel" id="phoneNumber" class="w-full border border-gray-300 p-2 rounded" required>
+      <div class="progress-step" id="step2">
+        <div class="step-circle">2</div>
+        <span class="ml-2 text-sm font-medium">Services</span>
       </div>
-
-      <div>
-        <label class="block mb-1 font-semibold" for="location">Hostel / Drop-off Location</label>
-        <input type="text" id="location" class="w-full border border-gray-300 p-2 rounded" placeholder="e.g. Hall 3 Reception" required>
+      <div class="progress-step" id="step3">
+        <div class="step-circle">3</div>
+        <span class="ml-2 text-sm font-medium">Summary</span>
       </div>
-
-      <div>
-        <label class="block mb-1 font-semibold" for="bags">Number of Bags</label>
-        <input type="number" min="1" id="bags" class="w-full border border-gray-300 p-2 rounded" required>
+    </div>
+    
+    <!-- Form Container -->
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+      <!-- Step 1: Personal Details -->
+      <div id="form-step-1" class="form-section active p-6">
+        <h2 class="text-xl font-semibold mb-4">
+          <i class="fas fa-user mr-2 text-blue-700"></i> Personal Information
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block mb-1 font-semibold" for="fullName">Full Name</label>
+            <input type="text" id="fullName" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+          </div>
+          <div>
+            <label class="block mb-1 font-semibold" for="phoneNumber">Phone Number</label>
+            <input type="tel" id="phoneNumber" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+          </div>
+          <div>
+            <label class="block mb-1 font-semibold" for="email">Email Address</label>
+            <input type="email" id="email" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+          </div>
+          <div>
+            <label class="block mb-1 font-semibold" for="studentId">Student ID</label>
+            <input type="text" id="studentId" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g. EDSU/2020/1234">
+          </div>
+        </div>
+        
+        <div class="mb-6">
+          <label class="block mb-1 font-semibold" for="location">Hostel / Drop-off Location</label>
+          <input type="text" id="location" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g. Hall 3 Reception" required>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block mb-1 font-semibold" for="startDate">Storage Start Date</label>
+            <input type="date" id="startDate" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+          </div>
+          <div>
+            <label class="block mb-1 font-semibold" for="endDate">Storage End Date</label>
+            <input type="date" id="endDate" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+          </div>
+        </div>
+        
+        <div class="flex justify-end">
+          <button type="button" class="btn btn-primary" onclick="nextStep(1)">
+            Next <i class="fas fa-arrow-right ml-2"></i>
+          </button>
+        </div>
       </div>
-
-      <div>
-        <p class="font-semibold mb-1">
-          Price: <span id="storagePrice" class="text-blue-700">₦0</span> (₦500 per bag)
-        </p>
+      
+      <!-- Step 2: Services -->
+      <div id="form-step-2" class="form-section p-6">
+        <h2 class="text-xl font-semibold mb-4">
+          <i class="fas fa-box mr-2 text-blue-700"></i> Storage Services
+        </h2>
+        
+        <div class="mb-6">
+          <label class="block mb-1 font-semibold" for="bags">Number of Bags</label>
+          <input type="number" min="1" id="bags" class="form-input w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+        </div>
+        
+        <div class="mb-6">
+          <label class="block mb-3 font-semibold">Storage Type</label>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="service-card bg-white border border-gray-200 rounded-lg p-4 cursor-pointer" onclick="selectService(this, 'standard')">
+              <div class="text-center">
+                <i class="fas fa-archive text-3xl text-blue-700 mb-2"></i>
+                <h3 class="font-semibold">Standard</h3>
+                <p class="text-sm text-gray-600 mt-1">₦500 per bag</p>
+              </div>
+            </div>
+            <div class="service-card bg-white border border-gray-200 rounded-lg p-4 cursor-pointer" onclick="selectService(this, 'premium')">
+              <div class="text-center">
+                <i class="fas fa-shield-alt text-3xl text-blue-700 mb-2"></i>
+                <h3 class="font-semibold">Premium</h3>
+                <p class="text-sm text-gray-600 mt-1">₦800 per bag</p>
+              </div>
+            </div>
+            <div class="service-card bg-white border border-gray-200 rounded-lg p-4 cursor-pointer" onclick="selectService(this, 'deluxe')">
+              <div class="text-center">
+                <i class="fas fa-gem text-3xl text-blue-700 mb-2"></i>
+                <h3 class="font-semibold">Deluxe</h3>
+                <p class="text-sm text-gray-600 mt-1">₦1200 per bag</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mb-6">
+          <label class="block mb-3 font-semibold">Additional Services</label>
+          <div class="space-y-2">
+            <div class="flex items-center">
+              <input type="checkbox" id="insurance" class="h-5 w-5 text-blue-700 focus:ring-blue-500 border-gray-300 rounded">
+              <label for="insurance" class="ml-2 block text-sm">
+                Insurance Coverage (+₦200 per bag)
+              </label>
+            </div>
+            <div class="flex items-center">
+              <input type="checkbox" id="pickup" class="h-5 w-5 text-blue-700 focus:ring-blue-500 border-gray-300 rounded">
+              <label for="pickup" class="ml-2 block text-sm">
+                Pickup Service (+₦500)
+              </label>
+            </div>
+            <div class="flex items-center">
+              <input type="checkbox" id="delivery" class="h-5 w-5 text-blue-700 focus:ring-blue-500 border-gray-300 rounded">
+              <label for="delivery" class="ml-2 block text-sm">
+                Delivery Service (+₦500)
+              </label>
+            </div>
+          </div>
+        </div>
+        
+        <div class="info-card p-4 rounded-lg mb-6">
+          <h3 class="font-semibold mb-2">Storage Guidelines</h3>
+          <ul class="text-sm space-y-1">
+            <li>• All items must be properly packed and labeled</li>
+            <li>• Prohibited items: flammable materials, perishables, illegal substances</li>
+            <li>• Maximum storage duration: 6 months</li>
+            <li>• Items must be claimed within 7 days after the end date</li>
+          </ul>
+        </div>
+        
+        <div class="flex justify-between">
+          <button type="button" class="btn btn-outline" onclick="prevStep(2)">
+            <i class="fas fa-arrow-left mr-2"></i> Previous
+          </button>
+          <button type="button" class="btn btn-primary" onclick="nextStep(2)">
+            Next <i class="fas fa-arrow-right ml-2"></i>
+          </button>
+        </div>
       </div>
-
-      <button type="submit" class="bg-blue-700 text-white px-6 py-2 rounded hover:bg-blue-800 w-full flex items-center justify-center">
-        <i class="fas fa-box mr-2"></i>
-        Book Storage &amp; Pay
-      </button>
-    </form>
+      
+      <!-- Step 3: Summary -->
+      <div id="form-step-3" class="form-section p-6">
+        <h2 class="text-xl font-semibold mb-4">
+          <i class="fas fa-clipboard-list mr-2 text-blue-700"></i> Booking Summary
+        </h2>
+        
+        <div class="bg-blue-50 rounded-lg p-4 mb-6">
+          <h3 class="font-semibold mb-3">Personal Information</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+            <div>
+              <span class="text-gray-600">Full Name:</span>
+              <span id="summaryName" class="ml-2 font-medium"></span>
+            </div>
+            <div>
+              <span class="text-gray-600">Phone Number:</span>
+              <span id="summaryPhone" class="ml-2 font-medium"></span>
+            </div>
+            <div>
+              <span class="text-gray-600">Email:</span>
+              <span id="summaryEmail" class="ml-2 font-medium"></span>
+            </div>
+            <div>
+              <span class="text-gray-600">Student ID:</span>
+              <span id="summaryStudentId" class="ml-2 font-medium"></span>
+            </div>
+            <div>
+              <span class="text-gray-600">Location:</span>
+              <span id="summaryLocation" class="ml-2 font-medium"></span>
+            </div>
+            <div>
+              <span class="text-gray-600">Storage Period:</span>
+              <span id="summaryPeriod" class="ml-2 font-medium"></span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-blue-50 rounded-lg p-4 mb-6">
+          <h3 class="font-semibold mb-3">Service Details</h3>
+          <div class="space-y-2 text-sm">
+            <div>
+              <span class="text-gray-600">Number of Bags:</span>
+              <span id="summaryBags" class="ml-2 font-medium"></span>
+            </div>
+            <div>
+              <span class="text-gray-600">Storage Type:</span>
+              <span id="summaryStorageType" class="ml-2 font-medium"></span>
+            </div>
+            <div id="summaryInsuranceContainer" class="hidden">
+              <span class="text-gray-600">Insurance:</span>
+              <span class="ml-2 font-medium">Included</span>
+            </div>
+            <div id="summaryPickupContainer" class="hidden">
+              <span class="text-gray-600">Pickup Service:</span>
+              <span class="ml-2 font-medium">Included</span>
+            </div>
+            <div id="summaryDeliveryContainer" class="hidden">
+              <span class="text-gray-600">Delivery Service:</span>
+              <span class="ml-2 font-medium">Included</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-blue-50 rounded-lg p-4 mb-6">
+          <h3 class="font-semibold mb-3">Payment Summary</h3>
+          <div class="space-y-2">
+            <div class="summary-item">
+              <span>Storage Fee</span>
+              <span id="summaryStorageFee">₦0</span>
+            </div>
+            <div id="summaryInsuranceRow" class="summary-item hidden">
+              <span>Insurance</span>
+              <span id="summaryInsuranceFee">₦0</span>
+            </div>
+            <div id="summaryPickupRow" class="summary-item hidden">
+              <span>Pickup Service</span>
+              <span>₦500</span>
+            </div>
+            <div id="summaryDeliveryRow" class="summary-item hidden">
+              <span>Delivery Service</span>
+              <span>₦500</span>
+            </div>
+            <div class="summary-item">
+              <span>Total</span>
+              <span id="summaryTotal" class="text-blue-700">₦0</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mb-6">
+          <div class="flex items-center">
+            <input type="checkbox" id="agreeTerms" class="h-5 w-5 text-blue-700 focus:ring-blue-500 border-gray-300 rounded" required>
+            <label for="agreeTerms" class="ml-2 block text-sm">
+              I agree to the <a href="#" class="text-blue-600 hover:underline">Terms and Conditions</a> and <a href="#" class="text-blue-600 hover:underline">Storage Policy</a>
+            </label>
+          </div>
+        </div>
+        
+        <div class="flex justify-between">
+          <button type="button" class="btn btn-outline" onclick="prevStep(3)">
+            <i class="fas fa-arrow-left mr-2"></i> Previous
+          </button>
+          <button type="button" class="btn btn-primary" onclick="submitForm()">
+            <i class="fas fa-credit-card mr-2"></i> Proceed to Payment
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer mt-6">
+      <p>Designed and Developed by <span class="font-semibold">Vend Agency</span></p>
+    </div>
   </div>
 
   <script>
-    const bagInput     = document.getElementById('bags');
-    const priceDisplay = document.getElementById('storagePrice');
-
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
     
-    bagInput.addEventListener('input', () => {
-      const bags = parseInt(bagInput.value) || 0;
-      priceDisplay.textContent = `₦${(bags * 500).toLocaleString()}`;
-    });
-
-    document.getElementById('storageForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-
-      const bags     = parseInt(document.getElementById('bags').value);
-      const name     = document.getElementById('fullName').value;
-      const phone    = document.getElementById('phoneNumber').value;
-      const location = document.getElementById('location').value;
-      const total    = bags * 500;
-
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
       
+      // Update icon
+      const icon = themeToggle.querySelector('i');
+      if (newTheme === 'dark') {
+        icon.classList.remove('fa-moon');
+        icon.classList.add('fa-sun');
+      } else {
+        icon.classList.remove('fa-sun');
+        icon.classList.add('fa-moon');
+      }
+    });
+    
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    html.setAttribute('data-theme', savedTheme);
+    
+    // Update theme toggle icon
+    const icon = themeToggle.querySelector('i');
+    if (savedTheme === 'dark') {
+      icon.classList.remove('fa-moon');
+      icon.classList.add('fa-sun');
+    }
+    
+    // Toast notification
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = `toast toast-${type}`;
+      toast.classList.add('show');
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+    
+    // Form navigation
+    function nextStep(currentStep) {
+      // Validate current step
+      if (currentStep === 1) {
+        if (!validateStep1()) {
+          return;
+        }
+      } else if (currentStep === 2) {
+        if (!validateStep2()) {
+          return;
+        }
+        updateSummary();
+      }
+      
+      // Hide current step and show next step
+      document.getElementById(`form-step-${currentStep}`).classList.remove('active');
+      document.getElementById(`step${currentStep}`).classList.remove('active');
+      document.getElementById(`step${currentStep}`).classList.add('completed');
+      
+      const nextStep = currentStep + 1;
+      document.getElementById(`form-step-${nextStep}`).classList.add('active');
+      document.getElementById(`step${nextStep}`).classList.add('active');
+    }
+    
+    function prevStep(currentStep) {
+      // Hide current step and show previous step
+      document.getElementById(`form-step-${currentStep}`).classList.remove('active');
+      document.getElementById(`step${currentStep}`).classList.remove('active');
+      
+      const prevStep = currentStep - 1;
+      document.getElementById(`form-step-${prevStep}`).classList.add('active');
+      document.getElementById(`step${prevStep}`).classList.add('active');
+      document.getElementById(`step${prevStep}`).classList.remove('completed');
+    }
+    
+    // Validation functions
+    function validateStep1() {
+      const fullName = document.getElementById('fullName').value;
+      const phoneNumber = document.getElementById('phoneNumber').value;
+      const email = document.getElementById('email').value;
+      const location = document.getElementById('location').value;
+      const startDate = document.getElementById('startDate').value;
+      const endDate = document.getElementById('endDate').value;
+      
+      if (!fullName || !phoneNumber || !email || !location || !startDate || !endDate) {
+        showToast('Please fill in all required fields', 'error');
+        return false;
+      }
+      
+      // Validate email format
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        showToast('Please enter a valid email address', 'error');
+        return false;
+      }
+      
+      // Validate dates
+      const start = new Date(startDate);
+      const end = new Date(endDate);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      
+      if (start < today) {
+        showToast('Start date cannot be in the past', 'error');
+        return false;
+      }
+      
+      if (end <= start) {
+        showToast('End date must be after start date', 'error');
+        return false;
+      }
+      
+      // Calculate storage duration (max 6 months)
+      const diffTime = Math.abs(end - start);
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      const maxDays = 180; // 6 months
+      
+      if (diffDays > maxDays) {
+        showToast('Maximum storage duration is 6 months', 'error');
+        return false;
+      }
+      
+      return true;
+    }
+    
+    function validateStep2() {
+      const bags = document.getElementById('bags').value;
+      const selectedService = document.querySelector('.service-card.selected');
+      
+      if (!bags || bags < 1) {
+        showToast('Please enter a valid number of bags', 'error');
+        return false;
+      }
+      
+      if (!selectedService) {
+        showToast('Please select a storage type', 'error');
+        return false;
+      }
+      
+      return true;
+    }
+    
+    // Service selection
+    let selectedServiceType = '';
+    let servicePrices = {
+      'standard': 500,
+      'premium': 800,
+      'deluxe': 1200
+    };
+    
+    function selectService(element, serviceType) {
+      // Remove selected class from all service cards
+      document.querySelectorAll('.service-card').forEach(card => {
+        card.classList.remove('selected');
+      });
+      
+      // Add selected class to clicked card
+      element.classList.add('selected');
+      selectedServiceType = serviceType;
+      
+      // Update price display
+      updatePrice();
+    }
+    
+    // Update price based on selections
+    function updatePrice() {
+      const bags = parseInt(document.getElementById('bags').value) || 0;
+      const insurance = document.getElementById('insurance').checked;
+      const pickup = document.getElementById('pickup').checked;
+      const delivery = document.getElementById('delivery').checked;
+      
+      let basePrice = 0;
+      if (selectedServiceType) {
+        basePrice = servicePrices[selectedServiceType] * bags;
+      }
+      
+      let insurancePrice = insurance ? 200 * bags : 0;
+      let pickupPrice = pickup ? 500 : 0;
+      let deliveryPrice = delivery ? 500 : 0;
+      
+      let totalPrice = basePrice + insurancePrice + pickupPrice + deliveryPrice;
+      
+      // Update price display
+      document.getElementById('storagePrice').textContent = `₦${totalPrice.toLocaleString()}`;
+    }
+    
+    // Add event listeners for price updates
+    document.getElementById('bags').addEventListener('input', updatePrice);
+    document.getElementById('insurance').addEventListener('change', updatePrice);
+    document.getElementById('pickup').addEventListener('change', updatePrice);
+    document.getElementById('delivery').addEventListener('change', updatePrice);
+    
+    // Update summary
+    function updateSummary() {
+      // Personal information
+      document.getElementById('summaryName').textContent = document.getElementById('fullName').value;
+      document.getElementById('summaryPhone').textContent = document.getElementById('phoneNumber').value;
+      document.getElementById('summaryEmail').textContent = document.getElementById('email').value;
+      document.getElementById('summaryStudentId').textContent = document.getElementById('studentId').value;
+      document.getElementById('summaryLocation').textContent = document.getElementById('location').value;
+      
+      // Format dates
+      const startDate = new Date(document.getElementById('startDate').value);
+      const endDate = new Date(document.getElementById('endDate').value);
+      const options = { year: 'numeric', month: 'short', day: 'numeric' };
+      document.getElementById('summaryPeriod').textContent = `${startDate.toLocaleDateString(undefined, options)} - ${endDate.toLocaleDateString(undefined, options)}`;
+      
+      // Service details
+      const bags = document.getElementById('bags').value;
+      document.getElementById('summaryBags').textContent = bags;
+      
+      // Storage type
+      let storageTypeText = '';
+      if (selectedServiceType === 'standard') storageTypeText = 'Standard (₦500 per bag)';
+      else if (selectedServiceType === 'premium') storageTypeText = 'Premium (₦800 per bag)';
+      else if (selectedServiceType === 'deluxe') storageTypeText = 'Deluxe (₦1200 per bag)';
+      
+      document.getElementById('summaryStorageType').textContent = storageTypeText;
+      
+      // Additional services
+      const insurance = document.getElementById('insurance').checked;
+      const pickup = document.getElementById('pickup').checked;
+      const delivery = document.getElementById('delivery').checked;
+      
+      if (insurance) {
+        document.getElementById('summaryInsuranceContainer').classList.remove('hidden');
+        document.getElementById('summaryInsuranceRow').classList.remove('hidden');
+        document.getElementById('summaryInsuranceFee').textContent = `₦${(200 * bags).toLocaleString()}`;
+      } else {
+        document.getElementById('summaryInsuranceContainer').classList.add('hidden');
+        document.getElementById('summaryInsuranceRow').classList.add('hidden');
+      }
+      
+      if (pickup) {
+        document.getElementById('summaryPickupContainer').classList.remove('hidden');
+        document.getElementById('summaryPickupRow').classList.remove('hidden');
+      } else {
+        document.getElementById('summaryPickupContainer').classList.add('hidden');
+        document.getElementById('summaryPickupRow').classList.add('hidden');
+      }
+      
+      if (delivery) {
+        document.getElementById('summaryDeliveryContainer').classList.remove('hidden');
+        document.getElementById('summaryDeliveryRow').classList.remove('hidden');
+      } else {
+        document.getElementById('summaryDeliveryContainer').classList.add('hidden');
+        document.getElementById('summaryDeliveryRow').classList.add('hidden');
+      }
+      
+      // Payment summary
+      const basePrice = servicePrices[selectedServiceType] * bags;
+      const insurancePrice = insurance ? 200 * bags : 0;
+      const pickupPrice = pickup ? 500 : 0;
+      const deliveryPrice = delivery ? 500 : 0;
+      const totalPrice = basePrice + insurancePrice + pickupPrice + deliveryPrice;
+      
+      document.getElementById('summaryStorageFee').textContent = `₦${basePrice.toLocaleString()}`;
+      document.getElementById('summaryTotal').textContent = `₦${totalPrice.toLocaleString()}`;
+    }
+    
+    // Submit form
+    function submitForm() {
+      if (!document.getElementById('agreeTerms').checked) {
+        showToast('Please agree to the terms and conditions', 'error');
+        return;
+      }
+      
+      // Get form data
+      const fullName = document.getElementById('fullName').value;
+      const phoneNumber = document.getElementById('phoneNumber').value;
+      const email = document.getElementById('email').value;
+      const studentId = document.getElementById('studentId').value;
+      const location = document.getElementById('location').value;
+      const startDate = document.getElementById('startDate').value;
+      const endDate = document.getElementById('endDate').value;
+      const bags = document.getElementById('bags').value;
+      const insurance = document.getElementById('insurance').checked;
+      const pickup = document.getElementById('pickup').checked;
+      const delivery = document.getElementById('delivery').checked;
+      
+      // Calculate total price
+      const basePrice = servicePrices[selectedServiceType] * bags;
+      const insurancePrice = insurance ? 200 * bags : 0;
+      const pickupPrice = pickup ? 500 : 0;
+      const deliveryPrice = delivery ? 500 : 0;
+      const totalPrice = basePrice + insurancePrice + pickupPrice + deliveryPrice;
+      
+      // Create booking details
+      let details = `${bags} bag(s) - ${selectedServiceType.charAt(0).toUpperCase() + selectedServiceType.slice(1)} storage`;
+      if (insurance) details += ' with insurance';
+      if (pickup) details += ' with pickup';
+      if (delivery) details += ' with delivery';
+      details += ` at ${location}`;
+      
+      // Save to history
       const history = JSON.parse(localStorage.getItem('cobem_history') || '[]');
       history.push({
         service: 'Luggage Storage',
-        details: `${bags} bag(s) at ${location}`,
+        details: details,
         date: new Date().toISOString().slice(0, 10),
-        amount: `₦${total.toLocaleString()}`,
+        amount: `₦${totalPrice.toLocaleString()}`,
         status: 'Pending',
-        name,
-        phone
+        name: fullName,
+        phone: phoneNumber,
+        email: email,
+        studentId: studentId,
+        location: location,
+        startDate: startDate,
+        endDate: endDate,
+        bags: bags,
+        storageType: selectedServiceType,
+        insurance: insurance,
+        pickup: pickup,
+        delivery: delivery
       });
       localStorage.setItem('cobem_history', JSON.stringify(history));
-
       
-      const checkoutUrl = `https://test-checkout.korapay.com/pay/ID KPY35779?amount=${total}`;
-      window.location.href = checkoutUrl;
+      // Show success message
+      showToast('Booking confirmed! Redirecting to payment...');
+      
+      // Redirect to payment
+      setTimeout(() => {
+        const checkoutUrl = `https://test-checkout.korapay.com/pay/ID KPY35779?amount=${totalPrice}`;
+        window.location.href = checkoutUrl;
+      }, 2000);
+    }
+    
+    // Terms and conditions links (placeholder functionality)
+    document.querySelectorAll('a[href="#"]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        showToast('Terms and conditions page will be implemented soon!');
+      });
     });
-
-   
-    const saved = localStorage.getItem('theme');
-    if (saved) document.documentElement.setAttribute('data-theme', saved);
+    
+    // Set minimum date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('startDate').setAttribute('min', today);
+    document.getElementById('endDate').setAttribute('min', today);
+    
+    // Update end date minimum when start date changes
+    document.getElementById('startDate').addEventListener('change', function() {
+      const startDate = this.value;
+      document.getElementById('endDate').setAttribute('min', startDate);
+    });
   </script>
-
 </body>
 </html>
+
+
+
+
 
 
