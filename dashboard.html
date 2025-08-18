@@ -8,6 +8,13 @@
   <link rel="icon" href="logo.png" type="image/png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
+    :root {
+      --primary: #1d4ed8;
+      --secondary: #3b82f6;
+      --light: #dbeafe;
+      --dark: #1e3a8a;
+    }
+    
     html[data-theme='dark'] body {
       background-color: #1e293b;
       color: #f8fafc;
@@ -21,6 +28,16 @@
     html[data-theme='dark'] .bg-blue-700 {
       background-color: #1d4ed8;
     }
+    html[data-theme='dark'] .bg-blue-50 {
+      background-color: #1e293b;
+    }
+    html[data-theme='dark'] .text-gray-600 {
+      color: #cbd5e1;
+    }
+    html[data-theme='dark'] .border-gray-200 {
+      border-color: #475569;
+    }
+    
     @keyframes pop {
       0%, 100% { transform: scale(1); opacity: 0.8; }
       50% { transform: scale(1.15); opacity: 1; }
@@ -29,16 +46,118 @@
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-10px); }
     }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(29, 78, 216, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0); }
+    }
+    
     .animate-pop {
       animation: pop 1.5s infinite;
     }
     .animate-bounce-slow {
       animation: bounce-slow 1.8s infinite;
     }
+    .animate-fade-in {
+      animation: fadeIn 0.5s ease-out;
+    }
+    .animate-pulse-slow {
+      animation: pulse 2s infinite;
+    }
+    
+    .sidebar-item {
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .sidebar-item:hover {
+      transform: translateX(5px);
+    }
+    
+    .sidebar-item.active::before {
+      content: '';
+      position: absolute;
+      left: -16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 70%;
+      background: var(--primary);
+      border-radius: 0 4px 4px 0;
+    }
+    
+    .service-card {
+      transition: all 0.3s ease;
+      border-left: 4px solid transparent;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      border-left-color: var(--primary);
+    }
+    
+    .progress-bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 4px;
+      transition: width 0.5s ease;
+    }
+    
+    .notification-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: #ef4444;
+      color: white;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: bold;
+    }
+    
+    .stats-card {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    
+    .stats-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .scroll-fade {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    
+    .scroll-fade.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
 <body class="font-sans text-blue-900">
-
+  
   <!-- Mobile Header -->
   <div class="md:hidden flex items-center justify-between px-4 py-3 bg-white shadow fixed top-0 left-0 w-full z-50">
     <span class="text-lg font-bold">COBEM LOGISTICS</span>
@@ -47,16 +166,16 @@
       <button id="menu-toggle" class="text-2xl">&#9776;</button>
     </div>
   </div>
-
+  
   <!-- Desktop Theme Toggle -->
   <div class="hidden md:block fixed top-4 right-4 z-50">
     <button id="themeToggleDesktop" class="bg-gray-300 dark:bg-gray-700 text-sm px-3 py-1 rounded shadow hover:shadow-lg transition">
       Toggle Mode 🌙
     </button>
   </div>
-
+  
   <div class="flex pt-16 md:pt-0 min-h-screen">
-
+ 
     <!-- Sidebar -->
     <aside id="sidebar" class="fixed top-0 left-0 h-full w-64 bg-white shadow transform -translate-x-full md:translate-x-0 md:static transition-transform duration-300 z-40 pt-16 md:pt-0">
       <div class="flex flex-col items-center space-y-2 p-4 border-b">
@@ -66,118 +185,345 @@
         <span class="text-lg font-bold bg-gradient-to-r from-blue-700 to-blue-400 bg-clip-text text-transparent">COBEM</span>
         <span class="font-semibold text-blue-900 text-sm text-center mt-1">Hi, <span id="userNameDisplay">User</span> 👋</span>
       </div>
-      <nav class="space-y-4 p-4 text-sm">
-        <a href="profile.html" class="flex items-center space-x-2 hover:text-blue-700"><i class="fas fa-user-circle"></i><span>Profile</span></a>
-        <a href="book-cab.html" class="flex items-center space-x-2 hover:text-blue-700"><i class="fas fa-taxi"></i><span>Book Cab</span></a>
-        <a href="interstate.html" class="flex items-center space-x-2 hover:text-blue-700"><i class="fas fa-bus"></i><span>Travel Home</span></a>
-        <a href="courier.html" class="flex items-center space-x-2 hover:text-blue-700"><i class="fas fa-box"></i><span>Courier</span></a>
-        <a href="storage.html" class="flex items-center space-x-2 hover:text-blue-700"><i class="fas fa-suitcase"></i><span>Storage</span></a>
-        <a href="subscription.html" class="flex items-center space-x-2 hover:text-blue-700"><i class="fas fa-calendar-check"></i><span>Subscription</span></a>
-        <a href="history.html" class="flex items-center space-x-2 hover:text-blue-700"><i class="fas fa-clock-rotate-left"></i><span>History</span></a>
-        <a href="help.html" class="flex items-center space-x-2 hover:text-blue-700"><i class="fas fa-question-circle"></i><span>Help</span></a>
-        <a href="#support" class="flex items-center space-x-2 hover:text-blue-700"><i class="fas fa-headset"></i><span>Support</span></a>
+      
+      <!-- Navigation -->
+      <nav class="space-y-1 p-4 text-sm">
+        <a href="profile.html" class="sidebar-item flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-blue-50">
+          <i class="fas fa-user-circle w-5"></i><span>Profile</span>
+        </a>
+        <a href="book-cab.html" class="sidebar-item flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-blue-50">
+          <i class="fas fa-taxi w-5"></i><span>Book Cab</span>
+        </a>
+        <a href="interstate.html" class="sidebar-item flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-blue-50">
+          <i class="fas fa-bus w-5"></i><span>Travel Home</span>
+        </a>
+        <a href="courier.html" class="sidebar-item flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-blue-50">
+          <i class="fas fa-box w-5"></i><span>Courier</span>
+        </a>
+        <a href="storage.html" class="sidebar-item flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-blue-50">
+          <i class="fas fa-suitcase w-5"></i><span>Storage</span>
+        </a>
+        <a href="subscription.html" class="sidebar-item flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-blue-50">
+          <i class="fas fa-calendar-check w-5"></i><span>Subscription</span>
+        </a>
+        <a href="history.html" class="sidebar-item flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-blue-50">
+          <i class="fas fa-clock-rotate-left w-5"></i><span>History</span>
+        </a>
+        <a href="help.html" class="sidebar-item flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-blue-50">
+          <i class="fas fa-question-circle w-5"></i><span>Help</span>
+        </a>
+        <a href="#support" class="sidebar-item flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-blue-50">
+          <i class="fas fa-headset w-5"></i><span>Support</span>
+        </a>
+        <a href="#" id="logoutBtn" class="sidebar-item flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-red-50 text-red-600">
+          <i class="fas fa-sign-out-alt w-5"></i><span>Logout</span>
+        </a>
       </nav>
+      
+      <!-- Sidebar Footer -->
+      <div class="mt-auto p-4 text-center text-xs text-gray-500">
+        <p>Designed by Vend Agency</p>
+      </div>
     </aside>
-
+  
     <!-- Main Content -->
     <main class="flex-1 p-4 md:p-6 space-y-6 text-sm md:text-base">
-      <header class="mb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-        <h1 class="text-xl md:text-2xl font-bold">Welcome to COBEM Dashboard</h1>
-        <a href="index.html" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 text-sm">🏠 Homepage</a>
+      <header class="mb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 animate-fade-in">
+        <div>
+          <h1 class="text-xl md:text-2xl font-bold">Welcome to COBEM Dashboard</h1>
+          <p class="text-gray-600 text-sm">Manage your logistics services efficiently</p>
+        </div>
+        <div class="flex gap-2">
+          <a href="index.html" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 text-sm flex items-center gap-2">
+            <i class="fas fa-home"></i> Homepage
+          </a>
+          <button class="bg-white border border-gray-300 text-blue-700 px-4 py-2 rounded hover:bg-gray-50 text-sm flex items-center gap-2 relative">
+            <i class="fas fa-bell"></i> Notifications
+            <span class="notification-badge">3</span>
+          </button>
+        </div>
       </header>
-
-      <section class="bg-white p-4 md:p-6 rounded-lg shadow">
-        <h2 class="text-lg font-semibold mb-1">Campus Cab Status</h2>
-        <p>Seats Occupied: <span id="occupiedCount" class="font-bold">0</span> / <span id="totalSeats" class="font-bold">5</span></p>
+      
+      <!-- Stats Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="stats-card animate-fade-in">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="text-sm opacity-80">Active Bookings</p>
+              <p class="text-2xl font-bold mt-1">3</p>
+            </div>
+            <i class="fas fa-clipboard-list text-2xl opacity-70"></i>
+          </div>
+          <div class="mt-4 text-xs opacity-80">
+            <span class="text-green-300">↑ 12%</span> from last week
+          </div>
+        </div>
+        
+        <div class="stats-card animate-fade-in" style="animation-delay: 0.1s">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="text-sm opacity-80">Completed Trips</p>
+              <p class="text-2xl font-bold mt-1">24</p>
+            </div>
+            <i class="fas fa-check-circle text-2xl opacity-70"></i>
+          </div>
+          <div class="mt-4 text-xs opacity-80">
+            <span class="text-green-300">↑ 8%</span> from last month
+          </div>
+        </div>
+        
+        <div class="stats-card animate-fade-in" style="animation-delay: 0.2s">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="text-sm opacity-80">Saved Amount</p>
+              <p class="text-2xl font-bold mt-1">₦12,450</p>
+            </div>
+            <i class="fas fa-piggy-bank text-2xl opacity-70"></i>
+          </div>
+          <div class="mt-4 text-xs opacity-80">
+            <span class="text-green-300">↑ 15%</span> from last month
+          </div>
+        </div>
+      </div>
+      
+      <!-- Campus Cab Status -->
+      <section class="bg-white p-4 md:p-6 rounded-lg shadow service-card scroll-fade">
+        <div class="flex justify-between items-start mb-4">
+          <div>
+            <h2 class="text-lg font-semibold">Campus Cab Status</h2>
+            <p class="text-gray-600 text-sm">Real-time seat availability</p>
+          </div>
+          <div class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium animate-pulse-slow">
+            Live
+          </div>
+        </div>
+        
+        <div class="mb-4">
+          <div class="flex justify-between mb-1">
+            <span>Seats Occupied: <span id="occupiedCount" class="font-bold">0</span> / <span id="totalSeats" class="font-bold">5</span></span>
+            <span id="percentage" class="font-bold">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        
         <div id="statusIndicator" class="mt-2 px-4 py-2 rounded-full text-white font-semibold w-fit"></div>
       </section>
-
-      <section class="bg-white p-4 md:p-6 rounded-lg shadow">
-        <h2 class="text-lg font-semibold mb-2">🚕 Book Campus Cab</h2>
-        <p class="mb-2">₦150 per seat / ₦750 full cab (5 max)</p>
-        <a href="book-cab.html" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 text-sm inline-block"><i class="fas fa-arrow-right mr-1"></i> Book a Ride</a>
-      </section>
-
-      <section class="bg-white p-4 md:p-6 rounded-lg shadow">
-        <h2 class="text-lg font-semibold mb-2">🚌 Travel Back Home</h2>
-        <p class="mb-2">Choose your state, check prices & book.</p>
-        <a href="interstate.html" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 text-sm inline-block"><i class="fas fa-map-marker-alt mr-1"></i> Plan Trip</a>
-      </section>
-
-      <section class="bg-white p-4 md:p-6 rounded-lg shadow">
-        <h2 class="text-lg font-semibold mb-2">📦 Courier Services</h2>
-        <p class="mb-2">Deliver to Lagos, Abuja, Auchi, and more.</p>
-        <a href="courier.html" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 text-sm inline-block"><i class="fas fa-truck-loading mr-1"></i> Request Courier</a>
-      </section>
-
-      <section class="bg-white p-4 md:p-6 rounded-lg shadow">
-        <h2 class="text-lg font-semibold mb-2">🧳 Luggage Storage</h2>
-        <p class="mb-2">Safe student storage over breaks.</p>
-        <a href="storage.html" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 text-sm inline-block"><i class="fas fa-lock mr-1"></i> Store Luggage</a>
-      </section>
-
-      <section class="bg-white p-4 md:p-6 rounded-lg shadow">
-        <h2 class="text-lg font-semibold mb-2">📅 School Run Subscription</h2>
-        <p class="mb-2">₦700/week or ₦3700/month for daily rides.</p>
-        <a href="subscription.html" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 text-sm inline-block"><i class="fas fa-credit-card mr-1"></i> Subscribe</a>
-      </section>
-
-      <section id="support" class="bg-white p-4 md:p-6 rounded-lg shadow">
-        <h2 class="text-lg font-semibold mb-2">💬 Support</h2>
-        <p class="mb-2">Contact us for help anytime.</p>
-        <a href="https://wa.me/2348124423758" target="_blank" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 text-sm inline-block"><i class="fab fa-whatsapp mr-1"></i> WhatsApp Support</a>
+      
+      <!-- Services Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <section class="bg-white p-4 md:p-6 rounded-lg shadow service-card scroll-fade">
+          <div class="flex items-start gap-4">
+            <div class="bg-blue-100 p-3 rounded-lg">
+              <i class="fas fa-taxi text-blue-700 text-xl"></i>
+            </div>
+            <div class="flex-1">
+              <h2 class="text-lg font-semibold mb-1">Book Campus Cab</h2>
+              <p class="text-gray-600 text-sm mb-3">₦150 per seat / ₦750 full cab (5 max)</p>
+              <a href="book-cab.html" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 text-sm inline-block">
+                <i class="fas fa-arrow-right mr-1"></i> Book a Ride
+              </a>
+            </div>
+          </div>
+        </section>
+        
+        <section class="bg-white p-4 md:p-6 rounded-lg shadow service-card scroll-fade">
+          <div class="flex items-start gap-4">
+            <div class="bg-blue-100 p-3 rounded-lg">
+              <i class="fas fa-bus text-blue-700 text-xl"></i>
+            </div>
+            <div class="flex-1">
+              <h2 class="text-lg font-semibold mb-1">Travel Back Home</h2>
+              <p class="text-gray-600 text-sm mb-3">Choose your state, check prices & book.</p>
+              <a href="interstate.html" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 text-sm inline-block">
+                <i class="fas fa-map-marker-alt mr-1"></i> Plan Trip
+              </a>
+            </div>
+          </div>
+        </section>
+        
+        <section class="bg-white p-4 md:p-6 rounded-lg shadow service-card scroll-fade">
+          <div class="flex items-start gap-4">
+            <div class="bg-blue-100 p-3 rounded-lg">
+              <i class="fas fa-box text-blue-700 text-xl"></i>
+            </div>
+            <div class="flex-1">
+              <h2 class="text-lg font-semibold mb-1">Courier Services</h2>
+              <p class="text-gray-600 text-sm mb-3">Deliver to Lagos, Abuja, Auchi, and more.</p>
+              <a href="courier.html" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 text-sm inline-block">
+                <i class="fas fa-truck-loading mr-1"></i> Request Courier
+              </a>
+            </div>
+          </div>
+        </section>
+        
+        <section class="bg-white p-4 md:p-6 rounded-lg shadow service-card scroll-fade">
+          <div class="flex items-start gap-4">
+            <div class="bg-blue-100 p-3 rounded-lg">
+              <i class="fas fa-suitcase text-blue-700 text-xl"></i>
+            </div>
+            <div class="flex-1">
+              <h2 class="text-lg font-semibold mb-1">Luggage Storage</h2>
+              <p class="text-gray-600 text-sm mb-3">Safe student storage over breaks.</p>
+              <a href="storage.html" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 text-sm inline-block">
+                <i class="fas fa-lock mr-1"></i> Store Luggage
+              </a>
+            </div>
+          </div>
+        </section>
+        
+        <section class="bg-white p-4 md:p-6 rounded-lg shadow service-card scroll-fade">
+          <div class="flex items-start gap-4">
+            <div class="bg-blue-100 p-3 rounded-lg">
+              <i class="fas fa-calendar-check text-blue-700 text-xl"></i>
+            </div>
+            <div class="flex-1">
+              <h2 class="text-lg font-semibold mb-1">School Run Subscription</h2>
+              <p class="text-gray-600 text-sm mb-3">₦700/week or ₦3700/month for daily rides.</p>
+              <a href="subscription.html" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 text-sm inline-block">
+                <i class="fas fa-credit-card mr-1"></i> Subscribe
+              </a>
+            </div>
+          </div>
+        </section>
+        
+        <section id="support" class="bg-white p-4 md:p-6 rounded-lg shadow service-card scroll-fade">
+          <div class="flex items-start gap-4">
+            <div class="bg-blue-100 p-3 rounded-lg">
+              <i class="fas fa-headset text-blue-700 text-xl"></i>
+            </div>
+            <div class="flex-1">
+              <h2 class="text-lg font-semibold mb-1">Support</h2>
+              <p class="text-gray-600 text-sm mb-3">Contact us for help anytime.</p>
+              <a href="https://wa.me/2348124423758" target="_blank" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 text-sm inline-block">
+                <i class="fab fa-whatsapp mr-1"></i> WhatsApp Support
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+      
+      <!-- Recent Activity -->
+      <section class="bg-white p-4 md:p-6 rounded-lg shadow scroll-fade">
+        <h2 class="text-lg font-semibold mb-4">Recent Activity</h2>
+        <div class="space-y-3">
+          <div class="flex items-start gap-3 pb-3 border-b border-gray-100">
+            <div class="bg-blue-100 p-2 rounded-full">
+              <i class="fas fa-taxi text-blue-700 text-sm"></i>
+            </div>
+            <div class="flex-1">
+              <p class="font-medium">Campus Cab Booking</p>
+              <p class="text-gray-600 text-sm">From Hall 8 to Faculty of Engineering</p>
+              <p class="text-gray-500 text-xs mt-1">Today, 09:30 AM</p>
+            </div>
+            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Completed</span>
+          </div>
+          
+          <div class="flex items-start gap-3 pb-3 border-b border-gray-100">
+            <div class="bg-blue-100 p-2 rounded-full">
+              <i class="fas fa-box text-blue-700 text-sm"></i>
+            </div>
+            <div class="flex-1">
+              <p class="font-medium">Courier Service</p>
+              <p class="text-gray-600 text-sm">Package to Lagos</p>
+              <p class="text-gray-500 text-xs mt-1">Yesterday, 02:15 PM</p>
+            </div>
+            <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded">In Transit</span>
+          </div>
+          
+          <div class="flex items-start gap-3">
+            <div class="bg-blue-100 p-2 rounded-full">
+              <i class="fas fa-calendar-check text-blue-700 text-sm"></i>
+            </div>
+            <div class="flex-1">
+              <p class="font-medium">Subscription Renewal</p>
+              <p class="text-gray-600 text-sm">Monthly School Run Plan</p>
+              <p class="text-gray-500 text-xs mt-1">2 days ago</p>
+            </div>
+            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Active</span>
+          </div>
+        </div>
       </section>
     </main>
   </div>
-
+ 
   <!-- Footer -->
   <footer class="text-center text-sm py-4 mt-6 text-white bg-blue-700">
-    &copy; 2025 COBEM LOGISTICS. All rights reserved.
+    <div class="max-w-6xl mx-auto px-4">
+      <p>&copy; 2025 COBEM LOGISTICS. All rights reserved.</p>
+      <p class="mt-1">Designed and Developed by Vend Agency</p>
+    </div>
   </footer>
-
-  <!-- JS -->
+ 
   <script>
-    // Toggle sidebar
+    // Mobile menu toggle
     document.getElementById('menu-toggle').addEventListener('click', () => {
       document.getElementById('sidebar').classList.toggle('-translate-x-full');
     });
-
-    // Toggle theme for both buttons
+ 
+    // Theme toggle
     function toggleTheme() {
       const html = document.documentElement;
       const current = html.getAttribute('data-theme');
       const next = current === 'light' ? 'dark' : 'light';
       html.setAttribute('data-theme', next);
       localStorage.setItem('theme', next);
+      
+      // Update theme toggle button text
+      const themeButtons = document.querySelectorAll('#themeToggle, #themeToggleDesktop');
+      themeButtons.forEach(button => {
+        button.textContent = next === 'light' ? '🌙' : '☀️';
+      });
     }
-
+    
     document.getElementById('themeToggle').addEventListener('click', toggleTheme);
     document.getElementById('themeToggleDesktop').addEventListener('click', toggleTheme);
-
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
-
-    // Cab occupancy
+    
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    
+    // Update theme toggle button text based on saved theme
+    const themeButtons = document.querySelectorAll('#themeToggle, #themeToggleDesktop');
+    themeButtons.forEach(button => {
+      button.textContent = savedTheme === 'light' ? '🌙' : '☀️';
+    });
+  
+    // Cab status functionality
     const MAX_SEATS = 5;
     const occupiedEl = document.getElementById('occupiedCount');
     const statusEl = document.getElementById('statusIndicator');
-
+    const progressFill = document.getElementById('progressFill');
+    const percentageEl = document.getElementById('percentage');
+    
     function refreshCabStatus() {
       let occupied = parseInt(localStorage.getItem('cabOccupancy')) || 0;
       if (occupied > MAX_SEATS) occupied = MAX_SEATS;
+      
       occupiedEl.textContent = occupied;
-
+      
+      // Calculate percentage
+      const percentage = Math.round((occupied / MAX_SEATS) * 100);
+      percentageEl.textContent = `${percentage}%`;
+      progressFill.style.width = `${percentage}%`;
+      
+      // Update status indicator
       if (occupied >= MAX_SEATS) {
         statusEl.textContent = 'Full';
         statusEl.className = 'bg-red-600 px-4 py-2 rounded-full text-white font-semibold';
+      } else if (occupied >= MAX_SEATS * 0.8) {
+        statusEl.textContent = 'Almost Full';
+        statusEl.className = 'bg-yellow-500 px-4 py-2 rounded-full text-white font-semibold';
       } else {
         statusEl.textContent = `${MAX_SEATS - occupied} seats available`;
         statusEl.className = 'bg-green-600 px-4 py-2 rounded-full text-white font-semibold';
       }
     }
-
+    
     refreshCabStatus();
-
+    
+    // Function to increment cab occupancy (for demo purposes)
     window.incrementCabOccupancy = function () {
       let occupied = parseInt(localStorage.getItem('cabOccupancy')) || 0;
       if (occupied < MAX_SEATS) {
@@ -185,11 +531,50 @@
         refreshCabStatus();
       }
     };
-
-    // Load saved username
+  
+    // Load username
     const savedUsername = localStorage.getItem('username') || 'User';
     document.getElementById('userNameDisplay').textContent = savedUsername;
+    
+    // Logout functionality
+    document.getElementById('logoutBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      if (confirm('Are you sure you want to logout?')) {
+        // Clear user data
+        localStorage.removeItem('username');
+        localStorage.removeItem('cabOccupancy');
+        
+        // Redirect to login page
+        window.location.href = 'login.html';
+      }
+    });
+    
+    // Intersection Observer for scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.1 });
+    
+    document.querySelectorAll('.scroll-fade').forEach(el => {
+      observer.observe(el);
+    });
+    
+    // Add active class to current page in sidebar
+    const currentPath = window.location.pathname.split('/').pop();
+    const sidebarLinks = document.querySelectorAll('.sidebar-item');
+    
+    sidebarLinks.forEach(link => {
+      const linkPath = link.getAttribute('href');
+      if (linkPath === currentPath || (currentPath === '' && linkPath === 'index.html')) {
+        link.classList.add('active');
+      }
+    });
   </script>
 </body>
 </html>
+
+
 
