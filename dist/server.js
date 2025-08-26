@@ -13,6 +13,8 @@ const customers_1 = __importDefault(require("./routes/customers"));
 const drivers_1 = __importDefault(require("./routes/drivers"));
 const vehicles_1 = __importDefault(require("./routes/vehicles"));
 const shipments_1 = __importDefault(require("./routes/shipments"));
+const swagger_ui_express_1 = __importDefault(require("swagger-ui-express"));
+const openapi_1 = __importDefault(require("./docs/openapi"));
 dotenv_1.default.config();
 const app = (0, express_1.default)();
 app.use((0, helmet_1.default)());
@@ -23,6 +25,7 @@ app.get('/', (_req, res) => {
     res.json({ name: 'COBEM API', version: '1.0.0' });
 });
 app.use('/health', (_req, res) => res.json({ status: 'ok' }));
+app.use('/docs', swagger_ui_express_1.default.serve, swagger_ui_express_1.default.setup(openapi_1.default));
 app.use('/api/auth', auth_1.default);
 app.use('/api/customers', customers_1.default);
 app.use('/api/drivers', drivers_1.default);

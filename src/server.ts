@@ -8,6 +8,8 @@ import customerRoutes from './routes/customers';
 import driverRoutes from './routes/drivers';
 import vehicleRoutes from './routes/vehicles';
 import shipmentRoutes from './routes/shipments';
+import swaggerUi from 'swagger-ui-express';
+import openapiSpec from './docs/openapi';
 
 dotenv.config();
 
@@ -22,6 +24,7 @@ app.get('/', (_req, res) => {
 });
 
 app.use('/health', (_req, res) => res.json({ status: 'ok' }));
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(openapiSpec));
 app.use('/api/auth', authRoutes);
 app.use('/api/customers', customerRoutes);
 app.use('/api/drivers', driverRoutes);
