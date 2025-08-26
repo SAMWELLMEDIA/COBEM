@@ -382,7 +382,33 @@
     const historyTable = document.getElementById('historyTable');
     const emptyState = document.getElementById('emptyState');
     const pagination = document.getElementById('pagination');
-    const historyData = JSON.parse(localStorage.getItem('cobem_history')) || [];
+
+    // Prefer server data when logged in
+    let historyData = [];
+    const authToken = localStorage.getItem('auth_token');
+    async function loadHistory() {
+      try {
+        if (authToken) {
+          const r = await fetch('http://localhost:4000/api/bookings', { headers: { 'Authorization': `Bearer ${authToken}` }});
+          if (r.ok) {
+            const data = await r.json();
+            historyData = (data.bookings || []).map(b => ({
+              service: b.service,
+              details: b.details || '',
+              date: b.date,
+              amount: b.amount,
+              status: b.status || 'Pending'
+            }));
+          } else {
+            historyData = JSON.parse(localStorage.getItem('cobem_history')) || [];
+          }
+        } else {
+          historyData = JSON.parse(localStorage.getItem('cobem_history')) || [];
+        }
+      } catch (e) {
+        historyData = JSON.parse(localStorage.getItem('cobem_history')) || [];
+      }
+    }
     
     // Stats elements
     const totalCount = document.getElementById('totalCount');
@@ -631,8 +657,12 @@
     });
     
     // Initialize
-    updateStats();
-    renderHistory(filteredData, currentPage);
+    (async () => {
+      await loadHistory();
+      filteredData = [...historyData];
+      updateStats();
+      renderHistory(filteredData, currentPage);
+    })();
   </script>
 </body>
 </html>

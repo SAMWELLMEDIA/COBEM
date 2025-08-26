@@ -814,7 +814,25 @@
       if (delivery) details += ' with delivery';
       details += ` at ${location}`;
       
-      // Save to history
+      // Create booking in backend (if logged in)
+      const bookingPayload = {
+        service: 'Luggage Storage',
+        details: details,
+        date: new Date().toISOString().slice(0, 10),
+        amount: `₦${totalPrice.toLocaleString()}`,
+        status: 'Pending',
+        meta: { name: fullName, phone: phoneNumber, email, studentId, location, startDate, endDate, bags, storageType: selectedServiceType, insurance, pickup, delivery }
+      };
+      const authToken = localStorage.getItem('auth_token');
+      if (authToken) {
+        fetch('http://localhost:4000/api/bookings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
+          body: JSON.stringify(bookingPayload)
+        }).catch(() => {});
+      }
+      
+      // Save to local history for offline display
       const history = JSON.parse(localStorage.getItem('cobem_history') || '[]');
       history.push({
         service: 'Luggage Storage',

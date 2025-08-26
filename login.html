@@ -265,35 +265,31 @@
       btnLoader.style.display = "inline-block";
       errorMessage.style.display = "none";
       
-      // Simulate API call
-      setTimeout(() => {
-        // Get users from localStorage
-        const users = JSON.parse(localStorage.getItem("cobem_users") || "[]");
-        const user = users.find(u => u.username === username && u.password === password);
-        
-        if (user) {
-          // Save user session
-          localStorage.setItem("loggedUser", JSON.stringify(user));
-          
-          // Remember username if checked
-          if (rememberMe) {
-            localStorage.setItem("rememberedUser", username);
-          } else {
-            localStorage.removeItem("rememberedUser");
-          }
-          
-          // Redirect to dashboard
-          window.location.href = "loader.html";
+      fetch('http://localhost:4000/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      })
+      .then(r => r.json().then(data => ({ ok: r.ok, data })))
+      .then(({ ok, data }) => {
+        if (!ok) throw new Error(data.error || 'Login failed');
+        localStorage.setItem('auth_token', data.token);
+        localStorage.setItem('loggedUser', JSON.stringify(data.user));
+        if (rememberMe) {
+          localStorage.setItem('rememberedUser', username);
         } else {
-          // Show error message
-          errorMessage.style.display = "block";
-          
-          // Reset button state
-          loginBtn.disabled = false;
-          btnText.textContent = "Login";
-          btnLoader.style.display = "none";
+          localStorage.removeItem('rememberedUser');
         }
-      }, 1500);
+        window.location.href = 'loader.html';
+      })
+      .catch(() => {
+        errorMessage.style.display = 'block';
+      })
+      .finally(() => {
+        loginBtn.disabled = false;
+        btnText.textContent = 'Login';
+        btnLoader.style.display = 'none';
+      });
     }
     
     // Check for remembered user
