@@ -589,14 +589,20 @@
       const service = document.getElementById('service').value;
       const message = document.getElementById('message').value;
       
-      // Here you would normally send the data to a server
-      console.log({ name, email, service, message });
-      
-      // Show notification
-      showNotification('Message sent successfully!');
-      
-      // Reset form
-      document.getElementById('contactForm').reset();
+      fetch('http://localhost:4000/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, service, message })
+      })
+      .then(r => r.json().then(data => ({ ok: r.ok, data })))
+      .then(({ ok }) => {
+        if (!ok) throw new Error('Failed to send message');
+        showNotification('Message sent successfully!');
+        document.getElementById('contactForm').reset();
+      })
+      .catch((err) => {
+        showNotification(err.message || 'Failed to send message');
+      });
     });
     
     // Notification function

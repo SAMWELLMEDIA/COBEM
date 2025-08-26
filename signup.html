@@ -440,36 +440,27 @@
       btnLoader.style.display = "inline-block";
       errorMessage.style.display = "none";
       
-      // Simulate API call
-      setTimeout(() => {
-        // Get users from localStorage
-        const users = JSON.parse(localStorage.getItem("cobem_users") || "[]");
-        
-        // Check if username already exists
-        if (users.find(u => u.username === username)) {
-          // Show error message
-          errorMessage.style.display = "block";
-          
-          // Reset button state
-          signupBtn.disabled = false;
-          btnText.textContent = "Create Account";
-          btnLoader.style.display = "none";
-          
-          return;
-        }
-        
-        // Add new user
-        users.push({ fullname, username, email, password });
-        localStorage.setItem("cobem_users", JSON.stringify(users));
-        
-        // Show success message
+      fetch('http://localhost:4000/api/auth/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fullname, username, email, password })
+      })
+      .then(r => r.json().then(data => ({ ok: r.ok, data })))
+      .then(({ ok, data }) => {
+        if (!ok) throw new Error(data.error || 'Signup failed');
         showToast('Account created successfully!');
-        
-        // Redirect to login page
-        setTimeout(() => {
-          window.location.href = "login.html";
-        }, 1500);
-      }, 1500);
+        setTimeout(() => { window.location.href = 'login.html'; }, 1500);
+      })
+      .catch((err) => {
+        if ((err.message || '').toLowerCase().includes('exists')) {
+          errorMessage.style.display = 'block';
+        } else {
+          showToast(err.message || 'Signup failed', 'error');
+        }
+        signupBtn.disabled = false;
+        btnText.textContent = 'Create Account';
+        btnLoader.style.display = 'none';
+      });
     }
     
     // Social signup buttons (placeholder functionality)
